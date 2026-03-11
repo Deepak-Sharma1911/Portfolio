@@ -1,0 +1,250 @@
+{
+    "personal": {
+        "name": "Deepak Sharma",
+        "role": "Backend Engineer (.NET, Azure)",
+        "email": "itsdeepaksharma19@gmail.com",
+        "phone": "+91 9760296166",
+        "linkedin": "#",
+        "copyrightYear": 2026,
+        "quote": "\"A position in the IT industry which would allow me to contribute to the success of an organization through the knowledge and experience that I have gained, and to improve existing applications and develop new software solutions.\""
+    },
+    "scrollySlides": [
+        {
+            "id": "slide1",
+            "subtitle": "Backend Engineer (.NET, Azure)",
+            "title": "DEEPAK SHARMA"
+        },
+        {
+            "id": "slide2",
+            "title1": "Building robust",
+            "title2": "cloud architectures.",
+            "subtitle": "6+ Years of experience in designing high-performance systems."
+        },
+        {
+            "id": "slide3",
+            "title1": "Enhancing critical",
+            "title2": "software solutions.",
+            "subtitle": "From monolithic to microservices."
+        }
+    ],
+    "experience": [
+        {
+            "company": "Global Logic",
+            "role": ".NET Engineer – SSE",
+            "period": "Oct 2023 – Present",
+            "project": "Wood Mackenzie – Power RT | Power IQ",
+            "stack": ".NET Framework 4.7.2, .NET 7, Azure, Angular 8, SQL Server",
+            "points": [
+                "Integrated Auth0 SSO into an Angular 8 frontend, improving security and user accessibility.",
+                "Migrated .NET authentication from Azure AD to Auth0 with Okta-issued tokens.",
+                "Partnered with SRE teams to migrate Azure VPC from v2 to v3, reducing downtime.",
+                "Upgraded a .NET 3.1 API to .NET 6, implementing automated builds via TeamCity and Octopus Deploy."
+            ]
+        },
+        {
+            "company": "Global Logic",
+            "role": ".NET Engineer – SSE (Query Engine)",
+            "period": "Oct 2023 – Present",
+            "project": "Wood Mackenzie – Query Engine",
+            "stack": "OData, .NET 7, AWS (S3, SQS), PostgreSQL",
+            "points": [
+                "Designed and built API using OData following clean architecture.",
+                "Collaborated with clients to gather requirements.",
+                "Delivered sprint-wise demos to showcase developed features."
+            ]
+        },
+        {
+            "company": "TCS",
+            "role": ".NET Engineer - SE",
+            "period": "Dec 2021 – Oct 2023",
+            "project": "Digital Passport System (DPS)",
+            "stack": ".NET Core API, Azure Blob/SQL/Functions, Data Factory",
+            "points": [
+                "Optimized API latency by 50% through RESTful best practices.",
+                "Implemented CQRS architecture using Entity Framework for writes and Dapper for reads.",
+                "Built extensive test coverage using NUnit covering critical paths.",
+                "Designed external data ingestion pipelines via Azure Data Factory."
+            ]
+        },
+        {
+            "company": "Lelogix Software",
+            "role": "Engineer - JE",
+            "period": "Experience",
+            "project": "",
+            "stack": "",
+            "points": [
+                "Contributed to software solutions and development cycles.",
+                "Enhanced programming and analytical skills in early career stage."
+            ]
+        }
+    ],
+    "skills": {
+        "Languages": [
+            "C#",
+            "TypeScript",
+            "Shell Scripting",
+            "JavaScript",
+            "HTML/CSS",
+            "SQL"
+        ],
+        "Frameworks": [
+            ".NET Framework",
+            ".NET Core",
+            ".NET 6",
+            ".NET 8",
+            "Angular 8",
+            "Bootstrap"
+        ],
+        "Cloud & DevOps": [
+            "Azure (Functions, Blob, SQL, Key Vault, Data Factory)",
+            "AWS (S3, Lambda, CloudWatch, SQS)",
+            "Docker",
+            "Jenkins",
+            "Azure DevOps",
+            "GitHub"
+        ],
+        "Databases": [
+            "SQL Server",
+            "PostgreSQL",
+            "MongoDB",
+            "Cosmos DB"
+        ],
+        "Tools": [
+            "Grafana",
+            "App Insights",
+            "Jira",
+            "Confluence",
+            "Postman",
+            "Splunk"
+        ]
+    },
+    "projects": [
+        {
+            "id": 1,
+            "title": "Neon Horizon",
+            "category": "Web Experience",
+            "description": "A 3D interactive journey through a cyberpunk cityscape using Three.js and WebGL.",
+            "content": [
+                "**Neon Horizon** is an ambitious experimental web project that combines the power of WebGL and Three.js with modern web development frameworks.",
+                "### The Vision",
+                "The goal was to create a fully immersive 3D cyberpunk city directly in the browser, complete with flying cars, neon signs, and atmospheric fog, all running at a buttery smooth 60fps.",
+                "### Technical Implementation",
+                "We heavily utilized custom GLSL shaders to handle the complex lighting and post-processing effects, including bloom and chromatic aberration. The environment geometry was instanced to drastically reduce draw calls, allowing us to render thousands of buildings simultaneously.",
+                "This project demonstrates a deep understanding of standard rendering pipelines and the ability to optimize 3D assets for web delivery."
+            ]
+        },
+        {
+            "id": 2,
+            "title": "Aether Lens",
+            "category": "AI Interface",
+            "description": "Next-gen interface for visualizing large language model attention maps in real-time.",
+            "content": [
+                "**Aether Lens** bridges the gap between complex AI computations and human understanding.",
+                "### Feature Highlights",
+                "By intercepting attention weights from transformer models during inference, Aether Lens provides a real-time, interactive heatmap of how the model is \"thinking\". Users can hover over specific tokens to see exactly which previous words heavily influenced the generation of the current word.",
+                "### Why it matters",
+                "Understanding *why* an AI makes a decision is crucial for interpretability and trust. Aether Lens provides researchers and developers with a powerful tool to debug hallucinations and fine-tune model performance."
+            ]
+        },
+        {
+            "id": 3,
+            "title": "Chronos",
+            "category": "SaaS Platform",
+            "description": "A productivity suite designed for high-performance teams, featuring fluid drag-and-drop mechanics.",
+            "content": [
+                "**Chronos** re-imagines project management by focusing on speed and fluidity.",
+                "### Architecture",
+                "Built on a strict Clean Architecture pattern using .NET 8 on the backend and Angular 16 on the frontend. The application leverages WebSockets (SignalR) for instantaneous updates across all connected clients, ensuring that when one team member moves a task, everyone sees it immediately.",
+                "### The UI Experience",
+                "We invested heavily in custom DOM manipulation and animations using native browser APIs to ensure that dragging items between columns feels physical and responsive, drastically reducing the friction often found in enterprise software."
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Void Walker",
+            "category": "Game Dev",
+            "description": "An experimental atmospheric horror game built with Unity and custom shader graphs.",
+            "content": [
+                "**Void Walker** is a step into the unknown. A short, atmospheric horror game that relies on tension and environment rather than jump scares.",
+                "### Visual Design",
+                "The game's visual identity is entirely driven by custom Unity Shader Graphs. The world warps and distorts based on the player's 'sanity' level, utilizing complex vertex displacement and screen-space distortion effects.",
+                "### Audio Engineering",
+                "Recognizing that sound is 50% of the horror experience, we integrated dynamic, spatial audio that reacts to the geometry of the rooms, creating a deeply unsettling and immersive soundscape."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "degree": "Bachelor of Technology (IT)",
+            "institution": "Bharat Institute Of Technology, Meerut (UPTU)",
+            "period": "Jul 2010 – May 2014",
+            "location": "Meerut, UP"
+        },
+        {
+            "degree": "Higher Secondary School - Class XII",
+            "institution": "Kendriya Vidyalaya Punjab Lines",
+            "period": "April 2009 – March 2010",
+            "location": "Meerut, UP"
+        },
+        {
+            "degree": "Secondary School - Class X",
+            "institution": "Kendriya Vidyalaya Punjab Lines",
+            "period": "April 2007 – March 2008",
+            "location": "Meerut, UP"
+        }
+    ],
+    "certifications": [
+        {
+            "title": "Microsoft Certified: Azure Developer Associate (AZ-204)",
+            "issuer": "Microsoft",
+            "date": "June 2025",
+            "color": "blue",
+            "border": "border-blue-500/20",
+            "text": "text-blue-400",
+            "bg": "bg-blue-500/10"
+        },
+        {
+            "title": "AWS Certified: Developer Associate (DAVC02)",
+            "issuer": "AWS",
+            "date": "May 2025",
+            "color": "orange",
+            "border": "border-orange-500/20",
+            "text": "text-orange-400",
+            "bg": "bg-orange-500/10"
+        }
+    ],
+    "awards": [
+        "Got Spot Award for the month of November 2024.",
+        "Awarded Star Performer for consecutive quarter and received TCS Gems."
+    ],
+    "links": [
+        {
+            "name": "Home",
+            "href": "#home"
+        },
+        {
+            "name": "Skills",
+            "href": "#skills"
+        },
+        {
+            "name": "Experience",
+            "href": "#experience"
+        },
+        {
+            "name": "Projects",
+            "href": "#projects"
+        },
+        {
+            "name": "Awards",
+            "href": "#achievements"
+        },
+        {
+            "name": "Education",
+            "href": "#education"
+        },
+        {
+            "name": "Contact",
+            "href": "#contact"
+        }
+    ]
+}
