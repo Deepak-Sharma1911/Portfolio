@@ -1,0 +1,9 @@
+<div *ngIf="portfolioData$ | async as data">
+    <app-home [slides]="data.scrollySlides"></app-home>
+    <app-skills [skills]="data.skills"></app-skills>
+    <app-experience [experience]="data.experience"></app-experience>
+    <app-projects [projects]="data.projects"></app-projects>
+    <app-awards [awards]="data.awards" [certifications]="data.certifications"></app-awards>
+    <app-education [education]="data.education"></app-education>
+    <app-contact [personalInfo]="data.personal"></app-contact>
+</div>

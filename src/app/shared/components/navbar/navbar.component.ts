@@ -1,0 +1,37 @@
+import { Component, HostListener, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { NavLink } from '../../../core/models/portfolio.models';
+
+@Component({
+  selector: 'app-navbar',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './navbar.component.html',
+  styleUrls: ['./navbar.component.css']
+})
+export class NavbarComponent {
+  @Input() links: NavLink[] = [];
+  isScrolled = false;
+  isMobileMenuOpen = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 50;
+  }
+
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  scrollTo(href: string, event: Event) {
+    event.preventDefault();
+    this.isMobileMenuOpen = false; // Close menu on click
+    const element = document.querySelector(href);
+    if (element) {
+      // Offset for sticky navbar
+      const yOffset = -80;
+      const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+}

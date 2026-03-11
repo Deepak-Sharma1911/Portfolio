@@ -1,0 +1,50 @@
+# Angular 16 Portfolio Implementation Plan
+
+This document outlines the architecture, setup, and features for Deepak Sharma's Angular 16 portfolio application, dynamically driven by a `details.json` file.
+
+## User Review Required
+No items strictly require review, but the plan involves creating a new Angular application from scratch and replacing the contents of the current directory if allowed, or creating a subfolder `portfolio-app`. I will initialize it in the current directory (`d:\2026\Personal Projects\Deepak Portfolio`).
+
+## Proposed Changes
+
+### Application Setup and Environment
+- Initialize an Angular 16 application with routing and CSS styling (`ng new portfolio --directory .`).
+- Install and configure Tailwind CSS.
+
+### Core Architecture (`src/app/core`)
+- **`portfolio.models.ts`**: TypeScript interfaces for `PersonalInfo`, `Slide`, `Experience`, `Skills`, `Project`, `Education`, and `Certification`.
+- **`config.service.ts`**: Angular service using `HttpClient` to fetch and expose `assets/details.json` via Observables (`Observable<PortfolioData>`).
+- **`logger.service.ts`**: Service for centralized console logging.
+- **`global-error-handler.ts`**: Class implementing `ErrorHandler` to catch and log unhandled exceptions using `LoggerService`.
+
+### Shared Components (`src/app/shared`)
+- **Navbar**: Sticky floating navigation with glassmorphism (`backdrop-blur`, `bg-white/10`) and anchor scrolling (`#home`, `#skills`, etc.).
+- **Section Header**: Reusable title component for each section.
+- **Footer**: Simple copyright footer.
+
+### Feature Sections (`src/app/features`)
+- **Home (`#home`)**: Scrolly slides with parallax or simple fade transitions.
+- **Skills (`#skills`)**: Grid layout displaying categorized skills.
+- **Experience (`#experience`)**: Timeline layout for professional experience.
+- **Projects (`#projects`)**: Card layout displaying project title, category, and description with hover effects.
+- **Awards (`#achievements`)**: Simple list UI for awards and certifications.
+- **Education (`#education`)**: Timeline or simple card layout.
+- **Contact (`#contact`)**: Contact details with "Copy to clipboard" buttons.
+
+### Layout (`src/app/layout`)
+- **Main Layout**: A wrapper component to host Navbar, Feature Sections, and Footer. Feature sections can be loaded statically in the layout or lazily routed. Given it's a single-page scrolling site, they will be stacked inside `app.component` or `main-layout.component`.
+
+### CI/CD
+- **`.github/workflows/deploy.yml`**: GitHub Actions workflow to run `npm install`, `ng build --configuration production --base-href "/repo-name/"`, and deploy to GitHub Pages on pushes to `main`.
+
+## Verification Plan
+
+### Automated Tests
+Currently, no existing tests as it's a new project. We will verify the build using `ng build --configuration production`.
+
+### Manual Verification
+1. Run `npm run start` and open the app in a browser.
+2. Verify that Tailwind CSS styles are applied.
+3. Verify that the portfolio content is dynamically loaded from `details.json` (e.g., changing details.json reflects on the UI without rebuilding if served locally).
+4. Verify smooth scrolling and sticky navbar behavior.
+5. Verify responsiveness across mobile, tablet, and desktop viewports.

@@ -1,0 +1,40 @@
+# Angular 16 Portfolio Walkthrough
+
+The minimalistic and fully responsive Angular 16 portfolio for Deepak Sharma is complete and ready to deploy.
+
+## Changes Made
+
+1. **Angular 16 & Tailwind Setup** 
+   - Scaffolded the application using raw `@angular/cli@16`.
+   - Setup TailwindCSS for utility-first styling with custom global styles.
+
+2. **Core Architecture**
+   - Added [assets/details.json](file:///d:/2026/Personal%20Projects/Deepak%20Portfolio/src/assets/details.json) to centrally manage portfolio data.
+   - Built the [ConfigService](file:///d:/2026/Personal%20Projects/Deepak%20Portfolio/src/app/core/services/config.service.ts#7-24) to load data asynchronously using RxJS.
+   - Built standard models for exact typing logic.
+   - Created [LoggerService](file:///d:/2026/Personal%20Projects/Deepak%20Portfolio/src/app/core/services/logger.service.ts#3-25) and [GlobalErrorHandler](file:///d:/2026/Personal%20Projects/Deepak%20Portfolio/src/app/core/error-handling/global-error-handler.ts#4-13) for centralized production-grade logging.
+
+3. **Shared UI Components** 
+   - **Navbar**: Implemented a floating "glassmorphism" navigation bar that sticks to the top with a transition blur upon scrolling. Integrated smooth scrolling navigation targets for sections (e.g. [scrollTo('#home')](file:///d:/2026/Personal%20Projects/Deepak%20Portfolio/src/app/shared/components/navbar/navbar.component.ts#26-37)).
+   - **SectionHeader**: Reusable layout component to ensure unified headings.
+   - **Footer**: Dynamic year generation and generic details.
+
+4. **Features & Layout** 
+   - **Home**: Scrolly slides implementation with CSS animations using absolute positioning and opacity manipulation based on timer loops.
+   - **Skills**: Displayed categories with custom SVG icons in a responsive grid.
+   - **Experience**: Built a vertically aligned custom timeline that splits visually on desktop vs mobile.
+   - **Projects**: Project cards with interactive hover effects and visual overlays.
+   - **Awards & Education**: Designed sleek presentation cards, integrating gradient background blobs to emulate a developer portfolio style.
+   - **Contact**: Clipboard integration (`navigator.clipboard`) built-in natively, avoiding external bloated libraries.
+
+5. **CI/CD Integration**
+   - Added [.github/workflows/deploy.yml](file:///d:/2026/Personal%20Projects/Deepak%20Portfolio/.github/workflows/deploy.yml) with native `peaceiris/actions-gh-pages` module integration. It builds onto the `dist/portfolio` location conditionally if it's pushed to main or a PR closes on main. 
+
+## Validation Results
+
+- Successfully ran `ng build --configuration production` with standard chunk limits. The application bundles correctly into a ~400 KB payload.
+- All styles compiled via Tailwind correctly without CSS errors.
+
+## Next Steps
+- Commit the code to any GitHub repository. 
+- Ensure GitHub Pages is enabled on the target repository Settings -> Pages, targeting the `gh-pages` branch.

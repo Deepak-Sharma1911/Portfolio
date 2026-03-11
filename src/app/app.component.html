@@ -1,0 +1,20 @@
+<div *ngIf="portfolioData$ | async as data; else loading" class="relative">
+  <!-- Shared Navbar -->
+  <app-navbar [links]="data.links"></app-navbar>
+
+  <!-- Dynamic Content Area -->
+  <main class="min-h-screen">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Shared Footer -->
+  <app-footer [name]="data.personal.name" [year]="data.personal.copyrightYear"></app-footer>
+</div>
+
+<!-- Global Loading State -->
+<ng-template #loading>
+  <div class="h-screen w-full flex flex-col items-center justify-center bg-slate-900">
+    <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+    <p class="text-white mt-4 tracking-widest text-sm animate-pulse uppercase block">Loading Portfolio...</p>
+  </div>
+</ng-template>
