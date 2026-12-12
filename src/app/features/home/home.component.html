@@ -1,58 +1,50 @@
-<section id="home"
-    class="min-h-screen flex items-center justify-center relative overflow-hidden bg-slate-900 border-b border-white/5">
+<section id="home" class="min-h-screen flex items-center pt-16">
+    <div class="page-container w-full py-16 text-center animate-rise"
+        (mouseenter)="pause()" (mouseleave)="resume()" (focusin)="pause()" (focusout)="resume()">
 
-    <!-- Background effects -->
-    <div class="absolute inset-0 z-0">
-        <div
-            class="absolute top-20 left-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl mix-blend-screen animate-pulse">
-        </div>
-        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl mix-blend-screen animate-pulse"
-            style="animation-delay: 2s;"></div>
-    </div>
+        <!-- Slides: the outgoing slide fades out before the next one fades in, so they never overlap -->
+        <div class="relative h-56 md:h-64" aria-live="polite">
+            <div *ngFor="let slide of slides; let i = index"
+                class="absolute inset-0 flex flex-col items-center justify-center transition-[opacity,transform]"
+                [attr.aria-hidden]="i !== currentSlide"
+                [ngClass]="i === currentSlide
+                    ? 'opacity-100 translate-y-0 duration-[400ms] delay-200'
+                    : 'opacity-0 translate-y-2 duration-200 pointer-events-none'">
 
-    <div
-        class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center h-full pt-20">
+                <h1 *ngIf="slide.title"
+                    class="text-[40px] leading-[1.05] md:text-[72px] font-medium tracking-[-0.03em] text-fg">
+                    {{ slide.title }}
+                </h1>
 
-        <!-- Slides Container -->
-        <div class="relative w-full min-h-[400px] flex items-center justify-center">
-            <ng-container *ngFor="let slide of slides; let i = index">
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center transition-all duration-1000 ease-in-out transform"
-                    [ngClass]="{
-             'opacity-100 translate-y-0 scale-100': i === currentSlide,
-             'opacity-0 -translate-y-10 scale-95 pointer-events-none': i !== currentSlide
-          }">
+                <h1 *ngIf="slide.title1 || slide.title2"
+                    class="text-[36px] leading-[1.08] md:text-[60px] font-medium tracking-[-0.03em]">
+                    <span class="block text-fg">{{ slide.title1 }}</span>
+                    <span class="block text-fg-2">{{ slide.title2 }}</span>
+                </h1>
 
-                    <h2 class="text-xl md:text-2xl text-blue-400 font-medium mb-4 tracking-widest uppercase">
-                        {{ slide.subtitle }}
-                    </h2>
-
-                    <h1 *ngIf="slide.title"
-                        class="text-5xl md:text-7xl lg:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400 tracking-tight">
-                        {{ slide.title }}
-                    </h1>
-
-                    <div *ngIf="slide.title1 || slide.title2" class="flex flex-col items-center">
-                        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-2">
-                            {{ slide.title1 }}
-                        </h1>
-                        <h1
-                            class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
-                            {{ slide.title2 }}
-                        </h1>
-                    </div>
-
-                </div>
-            </ng-container>
+                <p class="mt-6 max-w-xl text-lg md:text-xl text-fg-2">
+                    {{ slide.subtitle }}
+                </p>
+            </div>
         </div>
 
-        <!-- Navigation Dots -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-3">
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="#contact" class="btn-primary">Get in touch</a>
+            <a href="#projects" class="btn-secondary">View projects</a>
+        </div>
+
+        <!-- Slide controls: the active track fills while its slide is up -->
+        <div class="mt-12 flex justify-center">
             <button *ngFor="let slide of slides; let i = index" (click)="setSlide(i)"
-                class="w-3 h-3 rounded-full transition-all duration-300 focus:outline-none" [ngClass]="{
-          'bg-blue-500 w-8': i === currentSlide,
-          'bg-gray-600 hover:bg-gray-400': i !== currentSlide
-        }" aria-label="Navigate slide"></button>
+                class="group h-11 px-1.5 flex items-center" [attr.aria-label]="'Show slide ' + (i + 1)"
+                [attr.aria-current]="i === currentSlide ? 'true' : null">
+                <span class="relative block w-8 h-1 rounded-full overflow-hidden transition-colors duration-150"
+                    [ngClass]="i === currentSlide ? 'bg-accent/25' : 'bg-fg-3 group-hover:bg-fg-2'">
+                    <span *ngIf="i === currentSlide && !isPaused" class="absolute inset-0 bg-accent origin-left animate-fill"
+                        [style.animation-duration.ms]="slideInterval"></span>
+                    <span *ngIf="i === currentSlide && isPaused" class="absolute inset-0 bg-accent"></span>
+                </span>
+            </button>
         </div>
-
     </div>
 </section>

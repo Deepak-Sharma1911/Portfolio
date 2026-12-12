@@ -11,4 +11,6 @@ import { CommonModule } from '@angular/common';
 export class SectionHeaderComponent {
   @Input() title: string = '';
   @Input() subtitle?: string = '';
+  /** API-style path shown above the title, e.g. /experience */
+  @Input() endpoint?: string;
 }

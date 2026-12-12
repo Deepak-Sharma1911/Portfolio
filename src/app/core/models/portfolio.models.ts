@@ -16,13 +16,21 @@ export interface Slide {
     title2?: string;
 }
 
+/** One project delivered inside a company role */
+export interface ExperienceProject {
+    name: string;
+    stack?: string;
+    points: string[];
+}
+
+/** One company, with the projects worked on there */
 export interface Experience {
     company: string;
     role: string;
     period: string;
-    project: string;
-    stack: string;
-    points: string[];
+    projects?: ExperienceProject[];
+    /** Highlights for a role with no named projects */
+    points?: string[];
 }
 
 export interface Skills {
@@ -53,10 +61,16 @@ export interface Certification {
     title: string;
     issuer: string;
     date: string;
-    color: string;
-    border: string;
-    text: string;
-    bg: string;
+    /** Public verification URL, opened in a new tab */
+    link?: string;
+    /** Badge or certificate image, shown on hover and in the viewer */
+    image?: string;
+}
+
+export interface Award {
+    title: string;
+    /** Award photo or screenshot, shown on hover and in the viewer */
+    image?: string;
 }
 
 export interface NavLink {
@@ -72,7 +86,7 @@ export interface PortfolioData {
     projects: Project[];
     education: Education[];
     certifications: Certification[];
-    awards: string[];
+    awards: Award[];
     links: NavLink[];
 }
 

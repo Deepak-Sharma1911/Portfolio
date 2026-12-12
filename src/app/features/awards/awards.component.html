@@ -1,63 +1,23 @@
-<section id="achievements" class="py-20 bg-slate-900 border-b border-gray-800 relative">
-    <!-- Decorative Background -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-yellow-500/5 rounded-full blur-3xl mix-blend-screen"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-orange-500/5 rounded-full blur-3xl mix-blend-screen">
-        </div>
-    </div>
+<section id="achievements" class="page-section">
+    <div class="page-container">
+        <app-section-header endpoint="/achievements" title="Awards"
+            subtitle="Recognition from project teams at Global Logic and TCS"></app-section-header>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <app-section-header title="Awards & Certifications"
-            subtitle="Milestones and recognized achievements"></app-section-header>
+        <ul class="border-b border-line">
+            <li *ngFor="let award of awards"
+                class="group relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-8 py-5 border-t border-line">
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
-
-            <!-- Certifications -->
-            <div>
-                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <svg class="w-6 h-6 mr-3 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                    </svg>
-                    Certifications
-                </h3>
-                <div class="space-y-4">
-                    <div *ngFor="let cert of certifications"
-                        class="bg-slate-800/50 backdrop-blur-sm p-5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                        [ngClass]="cert.border">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <h4 class="text-white font-semibold text-lg">{{ cert.title }}</h4>
-                                <p class="text-gray-400 text-sm mt-1">Issued by {{ cert.issuer }}</p>
-                            </div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
-                                [ngClass]="[cert.text, cert.bg]">
-                                {{ cert.date }}
-                            </span>
-                        </div>
-                    </div>
+                <!-- Hover preview of the award photo, on wide screens -->
+                <div *ngIf="award.image" aria-hidden="true"
+                    class="pointer-events-none hidden lg:block absolute bottom-full right-0 mb-2 z-20 w-80 rounded-xl border border-line-strong bg-raised p-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-200">
+                    <img [src]="award.image" alt="" class="w-full h-auto rounded-lg" loading="lazy" />
                 </div>
-            </div>
 
-            <!-- Awards -->
-            <div>
-                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <svg class="w-6 h-6 mr-3 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                    </svg>
-                    Awards
-                </h3>
-                <div class="space-y-4">
-                    <div *ngFor="let award of awards"
-                        class="bg-slate-800/40 backdrop-blur-sm p-5 border border-white/5 rounded-xl border-l-4 border-l-yellow-500 hover:bg-slate-800/60 transition-colors">
-                        <p class="text-gray-300 text-md leading-relaxed">
-                            {{ award }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+                <p class="text-[15px] leading-6 text-fg-2 max-w-3xl">{{ award.title }}</p>
+                <button *ngIf="award.image" type="button" class="btn-small shrink-0 self-start sm:self-auto" (click)="open = award">View award</button>
+            </li>
+        </ul>
     </div>
 </section>
+
+<app-lightbox *ngIf="open?.image" [src]="open!.image!" [alt]="open!.title" [caption]="open!.title" (closed)="open = null"></app-lightbox>

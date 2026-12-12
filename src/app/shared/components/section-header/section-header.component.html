@@ -1,8 +1,7 @@
-<div class="mb-12 text-center">
-    <h2
-        class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 mb-4 tracking-tight">
-        {{ title }}
-    </h2>
-    <div class="h-1 w-20 bg-blue-500 mx-auto rounded-full mb-4"></div>
-    <p *ngIf="subtitle" class="text-gray-400 max-w-2xl mx-auto text-lg">{{ subtitle }}</p>
-</div>
+<header class="mb-12 max-w-2xl">
+    <p *ngIf="endpoint" class="font-mono text-xs text-fg-3 mb-3">
+        <span class="text-accent">GET</span> {{ endpoint }}
+    </p>
+    <h2 class="text-3xl md:text-4xl font-medium tracking-[-0.02em] text-fg">{{ title }}</h2>
+    <p *ngIf="subtitle" class="mt-3 text-base text-fg-2">{{ subtitle }}</p>
+</header>

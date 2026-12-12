@@ -12,4 +12,7 @@ import { SectionHeaderComponent } from '../../shared/components/section-header/s
 })
 export class SkillsComponent {
   @Input() skills?: Skills;
+
+  /** Keep the categories in the order they appear in the data */
+  keepOrder = (): number => 0;
 }

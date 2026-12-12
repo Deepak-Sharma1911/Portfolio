@@ -1,0 +1,35 @@
+<section id="certifications" class="page-section">
+    <div class="page-container">
+        <app-section-header endpoint="/certifications" title="Certifications"
+            subtitle="Cloud and platform certifications, each with its public verification"></app-section-header>
+
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <li *ngFor="let cert of certifications"
+                class="group relative flex flex-col rounded-2xl border border-line bg-card p-6 hover:border-line-strong focus-within:border-line-strong transition-colors duration-150">
+
+                <!-- Hover preview of the badge or certificate, on wide screens -->
+                <div *ngIf="cert.image" aria-hidden="true"
+                    class="pointer-events-none hidden lg:block absolute bottom-full left-6 mb-3 z-20 w-72 rounded-xl border border-line-strong bg-raised p-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-200">
+                    <img [src]="cert.image" alt="" class="w-full h-auto rounded-lg" loading="lazy" />
+                </div>
+
+                <div class="flex items-start justify-between gap-6">
+                    <div class="min-w-0">
+                        <h3 class="text-[15px] font-medium text-fg">{{ cert.title }}</h3>
+                        <p class="mt-1 text-sm text-fg-2">{{ cert.issuer }}</p>
+                    </div>
+                    <span class="font-mono text-xs leading-6 text-fg-3 tabular-nums whitespace-nowrap">{{ cert.date }}</span>
+                </div>
+
+                <div *ngIf="cert.image || cert.link" class="mt-5 flex flex-wrap gap-2">
+                    <button *ngIf="cert.image" type="button" class="btn-small" (click)="open = cert">View certificate</button>
+                    <a *ngIf="cert.link" [href]="cert.link" target="_blank" rel="noopener noreferrer" class="btn-small"
+                        [attr.aria-label]="'Verify ' + cert.title + ' (opens in a new tab)'">Verify</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<app-lightbox *ngIf="open?.image" [src]="open!.image!" [alt]="open!.title" [caption]="open!.title + ', ' + open!.issuer + ', ' + open!.date"
+    [link]="open!.link || ''" linkLabel="Verify this credential" (closed)="open = null"></app-lightbox>

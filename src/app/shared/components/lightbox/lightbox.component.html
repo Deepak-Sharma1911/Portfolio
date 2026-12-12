@@ -1,0 +1,15 @@
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-8 bg-deep/90 backdrop-blur-sm animate-rise"
+    role="dialog" aria-modal="true" [attr.aria-label]="caption || alt" (click)="onBackdrop($event)">
+    <figure class="relative max-w-5xl w-full flex flex-col items-center gap-4" (click)="onBackdrop($event)">
+        <button #closeButton type="button" (click)="close()"
+            class="absolute -top-2 right-0 md:-right-2 h-9 px-3 rounded-lg bg-raised border border-line text-sm text-fg-2 hover:text-fg hover:border-line-strong transition-colors duration-150">
+            Close
+        </button>
+        <img [src]="src" [alt]="alt" class="mt-10 max-h-[78vh] w-auto max-w-full rounded-xl border border-line bg-card object-contain" />
+        <figcaption *ngIf="caption || link" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-fg-2 text-center">
+            <span *ngIf="caption">{{ caption }}</span>
+            <a *ngIf="link" [href]="link" target="_blank" rel="noopener noreferrer"
+                class="text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent">{{ linkLabel }}</a>
+        </figcaption>
+    </figure>
+</div>

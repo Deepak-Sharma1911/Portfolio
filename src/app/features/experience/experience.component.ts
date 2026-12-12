@@ -12,4 +12,8 @@ import { SectionHeaderComponent } from '../../shared/components/section-header/s
 })
 export class ExperienceComponent {
   @Input() experience: Experience[] = [];
+
+  isCurrent(exp: Experience): boolean {
+    return /present/i.test(exp.period);
+  }
 }
