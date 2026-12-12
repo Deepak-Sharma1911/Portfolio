@@ -8,8 +8,11 @@
     <!-- Desktop menu -->
     <div class="hidden lg:flex items-center gap-0.5">
       <a *ngFor="let link of links" [href]="link.href" (click)="scrollTo(link.href, $event)"
-        class="h-9 px-3 inline-flex items-center rounded-full text-sm text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150">
+        class="group relative h-9 px-3 inline-flex items-center rounded-full text-sm text-fg-2 hover:text-fg focus-visible:text-fg transition-colors duration-150">
         {{ link.name }}
+        <!-- Amber underline, the same colour as the Get in touch button, grows in on hover and keyboard focus -->
+        <span aria-hidden="true"
+          class="absolute left-3 right-3 bottom-1 h-0.5 rounded-full bg-accent origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-200 motion-reduce:transition-none"></span>
       </a>
     </div>
 

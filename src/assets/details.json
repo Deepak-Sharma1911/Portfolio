@@ -35,6 +35,7 @@
       "projects": [
         {
           "name": "Wood Mackenzie – Power RT | Power IQ",
+          "period": "2024 – Present",
           "stack": ".NET Framework 4.7.2, .NET 7, Azure, Angular 8, SQL Server",
           "points": [
             "Integrated Auth0 SSO into an Angular 8 frontend, improving security and user accessibility.",
@@ -45,6 +46,7 @@
         },
         {
           "name": "Wood Mackenzie – Query Engine",
+          "period": "Oct 2023 – Aug 2024",
           "stack": "OData, .NET 7, AWS (S3, SQS), PostgreSQL",
           "points": [
             "Designed and built API using OData following clean architecture.",

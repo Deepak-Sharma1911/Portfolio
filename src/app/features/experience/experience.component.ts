@@ -13,7 +13,8 @@ import { SectionHeaderComponent } from '../../shared/components/section-header/s
 export class ExperienceComponent {
   @Input() experience: Experience[] = [];
 
-  isCurrent(exp: Experience): boolean {
-    return /present/i.test(exp.period);
+  /** True for a company role or a project that is still running */
+  isCurrent(item: { period?: string }): boolean {
+    return /present/i.test(item.period ?? '');
   }
 }
