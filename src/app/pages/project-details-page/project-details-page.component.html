@@ -1,91 +1,53 @@
-<div class="pt-32 pb-20 min-h-screen bg-slate-900 border-b border-gray-800 relative">
-  <!-- Decorative Background -->
-  <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl mix-blend-screen"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl mix-blend-screen"></div>
-  </div>
-
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" *ngIf="project">
-    <!-- Back Button -->
-    <a routerLink="/" class="inline-flex items-center text-gray-400 hover:text-blue-400 transition-colors mb-12 group">
-      <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none"
-        viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+<div class="pt-16 min-h-screen">
+  <article class="page-container max-w-3xl py-16 md:py-24 animate-rise" *ngIf="project">
+    <a routerLink="/" class="group inline-flex items-center gap-2 text-sm text-fg-2 hover:text-fg transition-colors duration-150">
+      <svg class="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
       </svg>
-      Back to Portfolio
+      Back to portfolio
     </a>
 
-    <!-- Header -->
-    <div class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span
-          class="text-sm font-semibold tracking-wider text-blue-400 uppercase bg-blue-500/10 px-4 py-1.5 rounded-full border border-blue-500/20">
-          {{ project.category }}
-        </span>
-      </div>
-
-      <h1
-        class="text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 mb-6 drop-shadow-sm">
+    <header class="mt-12">
+      <p class="font-mono text-xs text-fg-3"><span class="text-accent">GET</span> /projects/{{ project.id }}</p>
+      <h1 class="mt-4 text-[32px] md:text-[44px] leading-[1.1] font-medium tracking-[-0.02em] text-fg">
         {{ project.title }}
       </h1>
+      <p class="mt-3 text-sm text-fg-3">{{ project.category }}</p>
+      <p class="mt-6 text-lg leading-8 text-fg-2">{{ project.description }}</p>
+    </header>
 
-      <p class="text-xl text-gray-300 leading-relaxed font-light border-l-4 border-blue-500 pl-6 py-2">
-        {{ project.description }}
-      </p>
+    <div class="mt-12 h-56 md:h-72 rounded-2xl border border-line bg-deep flex items-center justify-center">
+      <span class="h-24 md:h-28 px-6 inline-flex items-center rounded-xl bg-fg">
+        <img [src]="project.image" alt="{{ project.title }} logo" class="h-14 md:h-16 w-auto max-w-[280px] object-contain" />
+      </span>
     </div>
 
-    <!-- Main Content Image -->
-    <div
-      class="w-full h-80 md:h-[400px] bg-slate-800/50 backdrop-blur-sm rounded-3xl mb-16 border border-white/5 flex items-center justify-center relative overflow-hidden group shadow-2xl">
-      <div
-        class="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-700">
-      </div>
-      <!-- Decorative glow -->
-      <div
-        class="absolute w-64 h-64 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-colors duration-700">
-      </div>
-
-      <img [src]="project.image" alt="{{ project.title }} logo"
-        class="w-40 h-40 md:w-56 md:h-56 object-contain z-10 transform group-hover:scale-105 transition-transform duration-700 drop-shadow-2xl" />
-    </div>
-
-    <!-- Content Sections -->
-    <div class="prose prose-invert prose-lg max-w-none space-y-10">
-      <ng-container *ngFor="let paragraph of project.content">
-        <!-- Render Headings -->
-        <h3 *ngIf="paragraph.startsWith('### ')" class="text-3xl font-bold text-white mt-12 mb-6 flex items-center">
-          <span class="w-8 h-1 bg-blue-500 rounded-full mr-4 inline-block"></span>
-          {{ paragraph.replace("### ", "") }}
-        </h3>
-
-        <!-- Render normal paragraphs (Basic bold markdown support) -->
-        <div *ngIf="!paragraph.startsWith('### ')"
-          class="text-gray-300 leading-relaxed bg-slate-800/20 backdrop-blur-sm p-6 rounded-2xl border border-white/5 shadow-inner">
-          <p [innerHTML]="
-              paragraph
-                .replace('**', '<strong class=\'text-white font-semibold\'>')
-                .replace('**', '</strong>')
-            "></p>
-        </div>
+    <div class="mt-4">
+      <ng-container *ngFor="let block of blocks">
+        <h2 *ngIf="block.kind === 'heading'" class="mt-12 mb-4 text-xl font-medium text-fg">{{ block.text }}</h2>
+        <p *ngIf="block.kind === 'paragraph'" class="mt-4 text-base leading-7 text-fg-2" [innerHTML]="block.html"></p>
+        <ul *ngIf="block.kind === 'list'" class="mt-4 space-y-3 text-base leading-7 text-fg-2">
+          <li *ngFor="let item of block.items" class="flex gap-3">
+            <span class="mt-3 w-1 h-1 rounded-full bg-fg-3 shrink-0" aria-hidden="true"></span>
+            <span [innerHTML]="item"></span>
+          </li>
+        </ul>
       </ng-container>
 
-      <!-- Fallback if no content exists -->
-      <div *ngIf="!project.content || project.content.length === 0" class="text-center py-20 text-gray-500 italic">
-        Detailed case study coming soon...
-      </div>
+      <p *ngIf="blocks.length === 0" class="mt-12 py-16 text-center text-sm text-fg-3 border-t border-line">
+        Detailed case study coming soon
+      </p>
     </div>
+  </article>
+
+  <div *ngIf="isLoading" class="flex justify-center items-center h-64" role="status" aria-label="Loading">
+    <div class="w-4 h-4 border-[1.5px] border-fg-3 border-t-transparent rounded-full animate-spin"></div>
   </div>
 
-  <div *ngIf="isLoading" class="flex justify-center items-center h-64">
-    <div class="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-  </div>
-
-  <div *ngIf="!isLoading && !project" class="text-center py-32">
-    <h2 class="text-3xl text-white font-bold mb-4">Project Not Found</h2>
-    <p class="text-gray-400 mb-8">
-      The project you are looking for doesn't exist.
-    </p>
-    <a routerLink="/" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">Return
-      Home</a>
+  <div *ngIf="!isLoading && !project" class="page-container py-32 text-center">
+    <h1 class="text-2xl font-medium text-fg">Project not found</h1>
+    <p class="mt-3 text-fg-2">This project doesn't exist or was moved</p>
+    <a routerLink="/" class="btn-primary mt-8">Return home</a>
   </div>
 </div>

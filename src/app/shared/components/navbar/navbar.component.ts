@@ -11,12 +11,13 @@ import { NavLink } from '../../../core/models/portfolio.models';
 })
 export class NavbarComponent {
   @Input() links: NavLink[] = [];
+  @Input() name = '';
   isScrolled = false;
   isMobileMenuOpen = false;
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    this.isScrolled = window.scrollY > 50;
+    this.isScrolled = window.scrollY > 16;
   }
 
   toggleMobileMenu() {
@@ -29,7 +30,7 @@ export class NavbarComponent {
     const element = document.querySelector(href);
     if (element) {
       // Offset for sticky navbar
-      const yOffset = -80;
+      const yOffset = -64;
       const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }

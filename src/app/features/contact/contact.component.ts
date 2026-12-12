@@ -14,6 +14,11 @@ export class ContactComponent {
   @Input() personalInfo?: PersonalInfo;
   copiedStr = '';
 
+  /** The quote is stored with literal quote marks around it */
+  unquote(text?: string): string {
+    return (text ?? '').replace(/^["“]|["”]$/g, '');
+  }
+
   copyToClipboard(text: string | undefined, type: string) {
     if (text) {
       navigator.clipboard.writeText(text).then(() => {
