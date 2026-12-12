@@ -19,6 +19,8 @@ export interface Slide {
 /** One project delivered inside a company role */
 export interface ExperienceProject {
     name: string;
+    /** When this project ran within the company role */
+    period?: string;
     stack?: string;
     points: string[];
 }
