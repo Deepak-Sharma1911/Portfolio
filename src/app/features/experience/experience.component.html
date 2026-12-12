@@ -4,28 +4,44 @@
             subtitle="Backend and cloud engineering at Global Logic, TCS and Lelogix Software"></app-section-header>
 
         <ol class="border-b border-line">
-            <li *ngFor="let exp of experience"
-                class="grid md:grid-cols-[200px_minmax(0,1fr)] gap-4 md:gap-8 py-8 border-t border-line">
-                <div class="flex md:flex-col gap-x-3 gap-y-1">
-                    <p class="font-mono text-xs leading-5 text-fg-3 tabular-nums flex items-center gap-2">
+            <li *ngFor="let exp of experience" class="py-8 border-t border-line">
+                <!-- Company: name, role and the whole period -->
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-8">
+                    <div class="min-w-0">
+                        <h3 class="text-xl font-medium text-fg">{{ exp.company }}</h3>
+                        <p class="mt-1 text-[15px] text-fg-2">{{ exp.role }}</p>
+                    </div>
+                    <p class="font-mono text-xs leading-7 text-fg-3 tabular-nums whitespace-nowrap flex items-center gap-2 sm:justify-end">
                         <span *ngIf="isCurrent(exp)" class="w-1.5 h-1.5 rounded-full bg-accent" aria-label="Current"></span>
                         {{ exp.period }}
                     </p>
-                    <p class="text-sm text-fg-2">{{ exp.company }}</p>
                 </div>
 
-                <div class="max-w-3xl">
-                    <h3 class="text-lg font-medium text-fg">{{ exp.role }}</h3>
-                    <p *ngIf="exp.project" class="mt-1 text-sm text-fg-2">{{ exp.project }}</p>
-                    <p *ngIf="exp.stack" class="mt-3 font-mono text-xs leading-5 text-fg-3">{{ exp.stack }}</p>
+                <!-- Projects inside the company, as branches of one tree -->
+                <ol *ngIf="exp.projects?.length" class="mt-6 ml-1 border-l border-line-strong space-y-8"
+                    [attr.aria-label]="'Projects at ' + exp.company">
+                    <li *ngFor="let project of exp.projects" class="relative pl-7">
+                        <span class="absolute left-0 top-[11px] w-5 h-px bg-line-strong" aria-hidden="true"></span>
+                        <span class="absolute -left-[4px] top-[8px] w-[7px] h-[7px] rounded-full bg-canvas border border-fg-3" aria-hidden="true"></span>
 
-                    <ul class="mt-4 space-y-2 text-[15px] leading-6 text-fg-2">
-                        <li *ngFor="let point of exp.points" class="flex gap-3">
-                            <span class="mt-2.5 w-1 h-1 rounded-full bg-fg-3 shrink-0" aria-hidden="true"></span>
-                            <span>{{ point }}</span>
-                        </li>
-                    </ul>
-                </div>
+                        <h4 class="text-base font-medium text-fg">{{ project.name }}</h4>
+                        <p *ngIf="project.stack" class="mt-2 font-mono text-xs leading-5 text-fg-3">{{ project.stack }}</p>
+                        <ul class="mt-3 space-y-2 text-[15px] leading-6 text-fg-2 max-w-3xl">
+                            <li *ngFor="let point of project.points" class="flex gap-3">
+                                <span class="mt-2.5 w-1 h-1 rounded-full bg-fg-3 shrink-0" aria-hidden="true"></span>
+                                <span>{{ point }}</span>
+                            </li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <!-- A role without named projects lists its highlights directly -->
+                <ul *ngIf="!exp.projects?.length && exp.points?.length" class="mt-4 space-y-2 text-[15px] leading-6 text-fg-2 max-w-3xl">
+                    <li *ngFor="let point of exp.points" class="flex gap-3">
+                        <span class="mt-2.5 w-1 h-1 rounded-full bg-fg-3 shrink-0" aria-hidden="true"></span>
+                        <span>{{ point }}</span>
+                    </li>
+                </ul>
             </li>
         </ol>
     </div>

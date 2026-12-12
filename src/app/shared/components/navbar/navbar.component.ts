@@ -29,8 +29,8 @@ export class NavbarComponent {
     this.isMobileMenuOpen = false; // Close menu on click
     const element = document.querySelector(href);
     if (element) {
-      // Offset for sticky navbar
-      const yOffset = -64;
+      // Leave room for the floating navbar
+      const yOffset = -88;
       const y = element.getBoundingClientRect().top + window.scrollY + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }

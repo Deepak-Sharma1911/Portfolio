@@ -4,12 +4,12 @@
 
         <ul class="border-b border-line">
             <li *ngFor="let edu of education"
-                class="grid md:grid-cols-[200px_minmax(0,1fr)] gap-2 md:gap-8 py-6 border-t border-line">
-                <p class="font-mono text-xs leading-6 text-fg-3 tabular-nums">{{ edu.period }}</p>
-                <div>
+                class="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-8 py-6 border-t border-line">
+                <div class="min-w-0">
                     <h3 class="text-[15px] font-medium text-fg">{{ edu.degree }}</h3>
                     <p class="mt-1 text-sm text-fg-2">{{ edu.institution }} · {{ edu.location }}</p>
                 </div>
+                <p class="font-mono text-xs leading-6 text-fg-3 tabular-nums whitespace-nowrap sm:text-right">{{ edu.period }}</p>
             </li>
         </ul>
     </div>

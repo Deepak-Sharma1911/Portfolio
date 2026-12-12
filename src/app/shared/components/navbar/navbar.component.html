@@ -1,20 +1,20 @@
-<nav class="fixed top-0 inset-x-0 z-50 border-b transition-colors duration-200"
-  [ngClass]="isScrolled || isMobileMenuOpen ? 'bg-canvas/95 backdrop-blur border-line' : 'bg-transparent border-transparent'">
-  <div class="page-container h-16 flex items-center justify-between">
-    <a href="#home" (click)="scrollTo('#home', $event)" class="text-base font-medium text-fg">
+<nav class="fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-6xl border border-line bg-card/85 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-[border-color,background-color] duration-200"
+  [ngClass]="[isMobileMenuOpen ? 'rounded-2xl' : 'rounded-full', isScrolled ? 'border-line-strong bg-card/95' : '']">
+  <div class="h-14 pl-5 pr-2 flex items-center justify-between gap-4">
+    <a href="#home" (click)="scrollTo('#home', $event)" class="text-base font-medium text-fg whitespace-nowrap">
       {{ name }}
     </a>
 
     <!-- Desktop menu -->
-    <div class="hidden md:flex items-center gap-1">
+    <div class="hidden lg:flex items-center gap-0.5">
       <a *ngFor="let link of links" [href]="link.href" (click)="scrollTo(link.href, $event)"
-        class="h-8 px-3 inline-flex items-center rounded-lg text-sm text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150">
+        class="h-9 px-3 inline-flex items-center rounded-full text-sm text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150">
         {{ link.name }}
       </a>
     </div>
 
     <!-- Mobile menu button -->
-    <button (click)="toggleMobileMenu()" class="md:hidden w-11 h-11 -mr-3 inline-flex items-center justify-center rounded-lg text-fg-2 hover:text-fg"
+    <button (click)="toggleMobileMenu()" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-full text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150"
       [attr.aria-expanded]="isMobileMenuOpen" aria-label="Menu">
       <svg *ngIf="!isMobileMenuOpen" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
         <path d="M4 7h16M4 12h16M4 17h16" />
@@ -26,10 +26,10 @@
   </div>
 
   <!-- Mobile menu -->
-  <div *ngIf="isMobileMenuOpen" class="md:hidden border-t border-line animate-rise">
-    <div class="page-container py-3 flex flex-col gap-1">
+  <div *ngIf="isMobileMenuOpen" class="lg:hidden border-t border-line animate-rise">
+    <div class="px-3 py-3 flex flex-col gap-1">
       <a *ngFor="let link of links" [href]="link.href" (click)="scrollTo(link.href, $event)"
-        class="h-11 px-3 -mx-3 flex items-center rounded-lg text-[15px] text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150">
+        class="h-11 px-3 flex items-center rounded-xl text-[15px] text-fg-2 hover:text-fg hover:bg-raised transition-colors duration-150">
         {{ link.name }}
       </a>
     </div>
