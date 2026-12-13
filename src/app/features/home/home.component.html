@@ -1,55 +1,99 @@
-<section id="home" class="min-h-screen flex items-center pt-16">
-    <div class="page-container w-full py-16 text-center animate-rise"
-        (mouseenter)="pause()" (mouseleave)="resume()" (focusin)="pause()" (focusout)="resume()">
+<section id="home" class="relative overflow-hidden pt-28 pb-16 lg:pt-14 lg:pb-20">
 
-        <!-- Slides: the outgoing slide fades out before the next one fades in, so they never overlap -->
-        <div class="relative h-56 md:h-64" aria-live="polite">
-            <div *ngFor="let slide of slides; let i = index"
-                class="absolute inset-0 flex flex-col items-center justify-center transition-[opacity,transform]"
-                [attr.aria-hidden]="i !== currentSlide"
-                [ngClass]="i === currentSlide
-                    ? 'opacity-100 translate-y-0 duration-[400ms] delay-200'
-                    : 'opacity-0 translate-y-2 duration-200 pointer-events-none'">
+    <!-- Mountain scene behind the right side: shapes only, every colour a theme token -->
+    <div class="pointer-events-none absolute top-0 right-0 h-[560px] w-[62%] hidden xl:block" aria-hidden="true">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 560" preserveAspectRatio="xMaxYMax slice">
+            <!-- A low sun and the far ranges -->
+            <circle cx="600" cy="330" r="290" class="fill-accent/[0.07]" />
+            <path d="M0 400 C110 350 210 320 330 336 C450 352 540 280 640 268 C710 260 760 272 800 280 V560 H0Z" class="fill-accent/[0.09]" />
+            <path d="M120 430 C230 392 330 380 430 392 C520 402 600 360 690 352 C740 348 780 354 800 360 V560 H120Z" class="fill-accent/[0.1]" />
 
-                <h1 *ngIf="slide.title"
-                    class="text-[40px] leading-[1.05] md:text-[72px] font-medium tracking-[-0.03em] text-name">
-                    {{ slide.title }}
-                </h1>
+            <!-- The main peak, its shadowed face and a cap of snow -->
+            <path d="M330 452 L430 360 L462 372 L520 300 L556 270 L590 196 L612 222 L640 214 L690 290 L722 280 L800 360 V560 H330Z" class="fill-fg-3/[0.16]" />
+            <path d="M590 196 L606 262 L588 318 L612 380 L600 452 L800 452 V360 L722 280 L690 290 L640 214 L612 222Z" class="fill-fg-3/[0.12]" />
+            <path d="M590 196 L612 222 L640 214 L655 238 L636 236 L620 252 L606 238 L590 256 L578 232 L568 240Z" class="fill-plate/70" />
+            <path d="M590 196 L606 262 L588 318 L612 380 M640 214 L660 268 L648 310 M556 270 L548 318 L566 350 M690 290 L700 330"
+                fill="none" class="stroke-fg-3/25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
-                <h1 *ngIf="slide.title1 || slide.title2"
-                    class="text-[36px] leading-[1.08] md:text-[60px] font-medium tracking-[-0.03em]">
-                    <span class="block text-fg">{{ slide.title1 }}</span>
-                    <span class="block text-fg-2">{{ slide.title2 }}</span>
-                </h1>
+            <!-- Near hills with three pines -->
+            <path d="M180 500 C300 456 420 470 520 462 C640 452 720 468 800 452 V560 H180Z" class="fill-accent/[0.12]" />
+            <g class="fill-fg-3/50">
+                <path d="M340 482 L352 452 L346 452 L358 426 L352 426 L364 398 L376 426 L370 426 L382 452 L376 452 L388 482Z" />
+                <path d="M318 486 L327 466 L322 466 L331 446 L340 466 L335 466 L344 486Z" />
+                <path d="M392 488 L400 470 L396 470 L404 452 L412 470 L408 470 L416 488Z" />
+            </g>
+        </svg>
+        <!-- Fade the scene into the page on the left and at the bottom -->
+        <div class="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-canvas to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-canvas to-transparent"></div>
+    </div>
 
-                <p class="mt-6 max-w-xl text-lg md:text-xl text-fg-2">
-                    {{ slide.subtitle }}
-                </p>
-            </div>
-        </div>
-
-        <!-- Career objective: stays put while the slides above it change -->
-        <p *ngIf="objective" class="mx-auto max-w-2xl text-[15px] md:text-base leading-7 text-fg-3">
-            {{ objective }}
+    <div class="page-container relative animate-rise">
+        <p class="flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em] text-fg-2">
+            Welcome to my portfolio
+            <span class="h-0.5 w-16 rounded-full bg-accent" aria-hidden="true"></span>
         </p>
 
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="#contact" class="btn-primary">Get in touch</a>
-            <a href="#projects" class="btn-secondary">View projects</a>
+        <h1 class="mt-6 text-[44px] leading-[1.04] md:text-[64px] xl:text-[72px] font-semibold tracking-[-0.03em] [overflow-wrap:break-word]">
+            <span class="block text-fg">Hi, I’m</span>
+            <span class="block text-name">{{ name }}</span>
+        </h1>
+
+        <p *ngIf="role" class="mt-5 text-xl md:text-[28px] leading-tight text-fg">{{ role }}</p>
+        <p *ngIf="tagline" class="mt-3 text-lg md:text-xl text-fg-2">{{ tagline }}</p>
+        <p *ngIf="objective" class="mt-4 max-w-xl text-[15px] leading-7 text-fg-3">{{ objective }}</p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" class="btn-primary h-12 px-6">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path *ngFor="let d of sendIcon" [attr.d]="d" />
+                </svg>
+                Get in touch
+            </a>
+            <a href="#projects" class="btn h-12 px-6 border border-line-strong text-fg hover:bg-raised hover:border-accent">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path *ngFor="let d of folderIcon" [attr.d]="d" />
+                </svg>
+                View projects
+            </a>
         </div>
 
-        <!-- Slide controls: the active track fills while its slide is up -->
-        <div class="mt-12 flex justify-center">
-            <button *ngFor="let slide of slides; let i = index" (click)="setSlide(i)"
-                class="group h-11 px-1.5 flex items-center" [attr.aria-label]="'Show slide ' + (i + 1)"
-                [attr.aria-current]="i === currentSlide ? 'true' : null">
-                <span class="relative block w-8 h-1 rounded-full overflow-hidden transition-colors duration-150"
-                    [ngClass]="i === currentSlide ? 'bg-accent/25' : 'bg-fg-3 group-hover:bg-fg-2'">
-                    <span *ngIf="i === currentSlide && !isPaused" class="absolute inset-0 bg-accent origin-left animate-fill"
-                        [style.animation-duration.ms]="slideInterval"></span>
-                    <span *ngIf="i === currentSlide && isPaused" class="absolute inset-0 bg-accent"></span>
+        <!-- Headline figures, then what is being built now -->
+        <div *ngIf="stats.length || building.length"
+            class="mt-14 grid gap-4 grid-cols-2 md:grid-cols-4 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.9fr)]">
+            <div *ngFor="let stat of stats" class="rounded-2xl border border-line bg-card p-5 shadow-float">
+                <span class="w-12 h-12 rounded-xl bg-accent/15 text-accent-ink inline-flex items-center justify-center" aria-hidden="true">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path *ngFor="let d of statIcon(stat.icon)" [attr.d]="d" />
+                    </svg>
                 </span>
-            </button>
+                <p class="mt-5 text-[32px] leading-none font-semibold tracking-[-0.02em] text-fg tabular-nums">{{ stat.value }}</p>
+                <p class="mt-2 text-[15px] text-fg-2">{{ stat.label }}</p>
+            </div>
+
+            <div *ngIf="building.length" class="col-span-2 md:col-span-4 xl:col-span-1 xl:ml-4 rounded-2xl border border-line bg-card p-6 shadow-float">
+                <p class="flex items-center gap-3 text-lg font-semibold text-fg">
+                    <!-- Lucide zap -->
+                    <svg class="w-6 h-6 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+                    </svg>
+                    Currently building
+                </p>
+                <ul class="mt-4 pt-4 border-t border-line flex flex-col gap-3">
+                    <li *ngFor="let item of building" class="flex items-start gap-3 text-[15px] text-fg">
+                        <!-- Lucide circle-check -->
+                        <svg class="mt-0.5 w-5 h-5 shrink-0 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z" /><path d="m9 12 2 2 4-4" />
+                        </svg>
+                        {{ item }}
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
 </section>

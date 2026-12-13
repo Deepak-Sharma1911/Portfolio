@@ -1,5 +1,6 @@
 <div *ngIf="portfolioData$ | async as data">
-    <app-home [slides]="data.scrollySlides" [quote]="data.personal.quote"></app-home>
+    <app-home [name]="data.personal.name" [role]="data.personal.role" [tagline]="data.personal.tagline"
+        [quote]="data.personal.quote" [stats]="data.stats ?? []" [building]="data.currentlyBuilding ?? []"></app-home>
     <app-skills [skills]="data.skills"></app-skills>
     <app-experience [experience]="data.experience"></app-experience>
     <app-projects [projects]="data.projects"></app-projects>

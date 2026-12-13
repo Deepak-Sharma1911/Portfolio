@@ -4,8 +4,8 @@ import { NavigationEnd, Router } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
 import { NavLink } from '../../../core/models/portfolio.models';
 
-/** Space kept above a section when jumping to it (no top bar in this layout) */
-const OFFSET = 24;
+/** Space kept above a section when jumping to it (clears the 88px sticky header) */
+const OFFSET = 104;
 
 /** Line icons (24 by 24, stroke) for each section, keyed by its href */
 const ICONS: Record<string, string[]> = {

@@ -1,21 +1,69 @@
 <section id="skills" class="page-section">
     <div class="page-container">
-        <app-section-header endpoint="/skills" title="Technical skills"
-            subtitle="Languages, frameworks and the cloud services I work with"></app-section-header>
 
-        <dl *ngIf="skills" class="border-b border-line">
-            <div *ngFor="let category of skills | keyvalue: keepOrder"
-                class="grid md:grid-cols-[200px_minmax(0,1fr)] gap-3 md:gap-8 py-6 border-t border-line">
-                <dt class="text-[15px] font-medium text-fg md:pt-1">{{ category.key }}</dt>
-                <dd>
-                    <ul class="flex flex-wrap gap-2">
-                        <li *ngFor="let item of category.value"
-                            class="h-8 px-3 inline-flex items-center rounded-md bg-card border border-line text-sm text-fg-2">
-                            {{ item }}
-                        </li>
-                    </ul>
-                </dd>
-            </div>
-        </dl>
+        <!-- Heading, with a small desk scene on the right on laptops and up -->
+        <div class="mb-12 flex items-end justify-between gap-10">
+            <header class="max-w-2xl min-w-0">
+                <p class="flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em] text-fg-2">
+                    Skills
+                    <span class="h-0.5 w-16 rounded-full bg-accent" aria-hidden="true"></span>
+                </p>
+                <h2 class="mt-5 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-fg [overflow-wrap:break-word]">
+                    Technical <span class="text-name">Skills</span>
+                </h2>
+                <p class="mt-4 text-base md:text-lg leading-relaxed text-fg-2">
+                    A comprehensive set of technologies and tools I use to build scalable, reliable and maintainable software solutions.
+                </p>
+            </header>
+
+            <svg class="hidden lg:block shrink-0 w-[300px] xl:w-[340px] h-auto" viewBox="0 0 360 160" fill="none" aria-hidden="true"
+                stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="200" cy="100" rx="170" ry="62" class="fill-accent/[0.07]" />
+                <path d="M30 138 H340" class="stroke-accent/40" stroke-width="2" />
+
+                <!-- Coffee, steaming -->
+                <path d="M62 78c-6-8 6-12 0-20M76 78c-6-8 6-12 0-20" class="stroke-accent/60" stroke-width="2" />
+                <path d="M50 90h44v34a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10z" class="fill-accent/10 stroke-accent-ink" stroke-width="2.5" />
+                <path d="M94 98a10 10 0 0 1 0 20" class="stroke-accent-ink" stroke-width="2.5" />
+
+                <!-- Laptop with code on screen -->
+                <rect x="120" y="26" width="130" height="94" rx="8" class="fill-card stroke-accent-ink" stroke-width="2.5" />
+                <rect x="131" y="37" width="108" height="72" rx="3" class="fill-accent/[0.08]" />
+                <path d="M168 62 156 73l12 11M202 62l12 11-12 11M192 58l-14 30" class="stroke-accent-ink" stroke-width="3" />
+                <path d="M104 124h162l-8 12H112z" class="fill-accent/10 stroke-accent-ink" stroke-width="2.5" />
+
+                <!-- Plant in a pot -->
+                <path d="M306 104V44" class="stroke-accent-ink" stroke-width="2" />
+                <path d="M306 86c-16-4-24-18-20-30 14 4 22 16 20 30zM306 72c16-4 24-18 20-30-14 4-22 16-20 30zM306 54c-10-6-12-18-6-28 10 6 12 18 6 28z"
+                    class="fill-accent/15 stroke-accent-ink" stroke-width="2" />
+                <path d="M286 104h40l-5 32h-30z" class="fill-accent/10 stroke-accent-ink" stroke-width="2.5" />
+            </svg>
+        </div>
+
+        <!-- One card per group: three across on desktop, two on tablets, one on phones -->
+        <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <li *ngFor="let group of skills"
+                class="rounded-[20px] border border-line bg-card p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:shadow-float hover:border-line-strong motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <div class="flex items-start gap-4">
+                    <span class="shrink-0 w-14 h-14 rounded-2xl bg-accent/15 text-accent-ink inline-flex items-center justify-center" aria-hidden="true">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path *ngFor="let d of icon(group.icon)" [attr.d]="d" />
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <h3 class="text-xl font-semibold tracking-[-0.01em] text-fg">{{ group.title }}</h3>
+                        <p class="mt-1 text-[15px] leading-snug text-fg-2">{{ group.description }}</p>
+                    </div>
+                </div>
+
+                <ul class="mt-5 flex flex-wrap gap-2" [attr.aria-label]="group.title">
+                    <li *ngFor="let item of group.items"
+                        class="h-9 px-3.5 inline-flex items-center rounded-full bg-accent/10 text-sm font-medium text-fg">
+                        {{ item }}
+                    </li>
+                </ul>
+            </li>
+        </ul>
     </div>
 </section>

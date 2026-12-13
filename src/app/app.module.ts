@@ -8,6 +8,7 @@ import { GlobalErrorHandler } from './core/error-handling/global-error-handler';
 
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { SidebarNavComponent } from './shared/components/sidebar-nav/sidebar-nav.component';
+import { TopBarComponent } from './shared/components/top-bar/top-bar.component';
 import { ThemeToggleComponent } from './shared/components/theme-toggle/theme-toggle.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { HomeComponent } from './features/home/home.component';
@@ -29,6 +30,7 @@ import { ContactComponent } from './features/contact/contact.component';
     NavbarComponent,
     SidebarNavComponent,
     ThemeToggleComponent,
+    TopBarComponent,
     FooterComponent,
     HomeComponent,
     SkillsComponent,

@@ -5,6 +5,8 @@
     "email": "itsdeepaksharma19@gmail.com",
     "phone": "+91 9760296166",
     "linkedin": "#",
+    "github": "",
+    "tagline": "Building scalable systems with clean architecture.",
     "copyrightYear": 2026,
     "quote": "\"A position in the IT industry which would allow me to contribute to the success of an organization through the knowledge and experience that I have gained, and to improve existing applications and develop new software solutions.\""
   },
@@ -35,6 +37,7 @@
       "projects": [
         {
           "name": "Wood Mackenzie – Power RT | Power IQ",
+          "projectId": 1,
           "period": "2024 – Present",
           "stack": ".NET Framework 4.7.2, .NET 7, Azure, Angular 8, SQL Server",
           "points": [
@@ -45,7 +48,32 @@
           ]
         },
         {
+          "name": "Wood Mackenzie – CTA Power Transmission Applications",
+          "stack": ".NET, Azure",
+          "points": [
+            "Developed and maintained backend APIs using .NET.",
+            "Improved application reliability, maintainability and performance."
+          ]
+        },
+        {
+          "name": "Wood Mackenzie – CTA Commodity Transmission Applications",
+          "stack": ".NET, Azure",
+          "points": [
+            "Built and enhanced Azure-based backend solutions.",
+            "Worked with data processing workflows."
+          ]
+        },
+        {
+          "name": "Wood Mackenzie – GenIR Image Service",
+          "stack": ".NET, Azure Blob Storage, Azure Service Bus",
+          "points": [
+            "Implemented background processing and integrations.",
+            "Worked with Azure Blob Storage and Azure Service Bus."
+          ]
+        },
+        {
           "name": "Wood Mackenzie – Query Engine",
+          "projectId": 2,
           "period": "Oct 2023 – Aug 2024",
           "stack": "OData, .NET 7, AWS (S3, SQS), PostgreSQL",
           "points": [
@@ -63,6 +91,7 @@
       "projects": [
         {
           "name": "Digital Passport System (DPS)",
+          "projectId": 3,
           "stack": ".NET Core API, Azure Blob/SQL/Functions, Data Factory",
           "points": [
             "Optimized API latency by 50% through RESTful best practices.",
@@ -83,46 +112,97 @@
       ]
     }
   ],
-  "skills": {
-    "Languages": [
-      "C#",
-      "TypeScript",
-      "Shell Scripting",
-      "JavaScript",
-      "HTML/CSS",
-      "SQL"
-    ],
-    "Frameworks": [
-      ".NET Framework",
-      ".NET Core",
-      ".NET 6",
-      ".NET 8",
-      "Angular 8",
-      "Bootstrap"
-    ],
-    "Cloud & DevOps": [
-      "Azure (Functions, Blob, SQL, Key Vault, Data Factory)",
-      "AWS (S3, Lambda, CloudWatch, SQS)",
-      "Docker",
-      "Jenkins",
-      "Azure DevOps",
-      "GitHub"
-    ],
-    "Databases": [
-      "SQL Server",
-      "PostgreSQL",
-      "MongoDB",
-      "Cosmos DB"
-    ],
-    "Tools": [
-      "Grafana",
-      "App Insights",
-      "Jira",
-      "Confluence",
-      "Postman",
-      "Splunk"
-    ]
-  },
+  "skills": [
+    {
+      "title": "Backend Development",
+      "icon": "code",
+      "description": "Building robust and scalable server-side applications and APIs.",
+      "items": [
+        "C#",
+        ".NET Framework",
+        ".NET Core",
+        ".NET 6",
+        ".NET 8",
+        "ASP.NET MVC",
+        "OData",
+        "Entity Framework",
+        "Dapper",
+        "NUnit"
+      ]
+    },
+    {
+      "title": "Frontend Development",
+      "icon": "monitor",
+      "description": "Building responsive and intuitive user interfaces.",
+      "items": [
+        "Angular 8",
+        "TypeScript",
+        "JavaScript",
+        "HTML/CSS",
+        "Bootstrap"
+      ]
+    },
+    {
+      "title": "Cloud: Azure & AWS",
+      "icon": "cloud",
+      "description": "Designing and deploying solutions on Microsoft Azure and AWS.",
+      "items": [
+        "Azure Functions",
+        "Blob Storage",
+        "Azure SQL",
+        "Key Vault",
+        "Data Factory",
+        "AWS S3",
+        "AWS Lambda",
+        "CloudWatch",
+        "AWS SQS"
+      ]
+    },
+    {
+      "title": "Databases",
+      "icon": "database",
+      "description": "Working with relational and NoSQL databases.",
+      "items": [
+        "SQL Server",
+        "PostgreSQL",
+        "SQL",
+        "MongoDB",
+        "Cosmos DB"
+      ]
+    },
+    {
+      "title": "Architecture & Tools",
+      "icon": "layers",
+      "description": "Designing scalable, maintainable and secure applications.",
+      "items": [
+        "Microservices",
+        "Clean Architecture",
+        "CQRS",
+        "REST APIs",
+        "Auth0 SSO",
+        "Docker",
+        "GitHub",
+        "Postman",
+        "Jira",
+        "Confluence"
+      ]
+    },
+    {
+      "title": "DevOps & CI/CD",
+      "icon": "infinity",
+      "description": "Automating builds, testing and deployments for faster and reliable delivery.",
+      "items": [
+        "TeamCity",
+        "Octopus Deploy",
+        "Jenkins",
+        "Azure DevOps",
+        "Shell Scripting",
+        "Grafana",
+        "App Insights",
+        "Splunk"
+      ]
+    }
+  ],
   "projects": [
     {
       "id": 1,
@@ -143,6 +223,46 @@
         "- Improved performance of API endpoints handling high-volume electricity market data.",
         "### Business Impact",
         "The platform enables energy traders, utilities, and analysts to monitor real-time electricity prices, forecast market demand, and analyze grid congestion across major wholesale markets including PJM, ERCOT, CAISO, MISO, and NYISO."
+      ],
+      "badge": "Enterprise",
+      "visual": "market",
+      "tags": [
+        ".NET",
+        "Azure",
+        "OData",
+        "Auth0",
+        "SQL Server"
+      ],
+      "areas": [
+        ".NET",
+        "Azure",
+        "Backend",
+        "Integration"
+      ]
+    },
+    {
+      "id": 5,
+      "image": "assets/woodmac_logo.svg",
+      "title": "Wood Mackenzie – CTA Power Transmission Applications",
+      "category": "Power Transmission Applications",
+      "description": "Enterprise applications for analysing and managing power transmission data.",
+      "badge": "Enterprise",
+      "visual": "power",
+      "tags": [
+        ".NET",
+        "Azure"
+      ],
+      "areas": [
+        ".NET",
+        "Azure",
+        "Backend"
+      ],
+      "content": [
+        "### Overview",
+        "Enterprise applications for analysing and managing power transmission data, built for Wood Mackenzie.",
+        "### Responsibilities",
+        "- Developed and maintained backend APIs using .NET.",
+        "- Improved application reliability, maintainability and performance."
       ]
     },
     {
@@ -164,6 +284,49 @@
         "- Delivered sprint-based feature releases and conducted demonstrations for internal and client stakeholders.",
         "### Business Impact",
         "The query engine enabled analysts and data scientists to access complex energy market datasets through flexible API queries, improving reporting capabilities and analytical efficiency."
+      ],
+      "badge": "Data platform",
+      "visual": "data",
+      "tags": [
+        ".NET 7",
+        "OData",
+        "PostgreSQL",
+        "AWS S3",
+        "AWS SQS"
+      ],
+      "areas": [
+        ".NET",
+        "Backend",
+        "Data",
+        "Integration"
+      ]
+    },
+    {
+      "id": 6,
+      "image": "assets/woodmac_logo.svg",
+      "title": "Wood Mackenzie – GenIR Image Service",
+      "category": "Image Processing Service",
+      "description": "An image-processing service that ingests infrared camera images through SFTP, then processes and stores them in Azure Blob Storage.",
+      "badge": "Integration",
+      "visual": "thermal",
+      "tags": [
+        ".NET",
+        "Azure Blob Storage",
+        "Azure Service Bus",
+        "SFTP"
+      ],
+      "areas": [
+        ".NET",
+        "Azure",
+        "Backend",
+        "Integration"
+      ],
+      "content": [
+        "### Overview",
+        "An image-processing service that ingests infrared camera images through SFTP, then processes and stores them in Azure Blob Storage.",
+        "### Responsibilities",
+        "- Implemented background processing and integrations.",
+        "- Worked with Azure Blob Storage and Azure Service Bus."
       ]
     },
     {
@@ -185,6 +348,22 @@
         "- Developed services to maintain product genealogy by linking manufactured products with the components consumed during production.",
         "### Business Impact",
         "The platform enables manufacturers to maintain complete product traceability, track component consumption during production, and support compliance, quality assurance, and supply chain transparency."
+      ],
+      "badge": "Manufacturing",
+      "visual": "factory",
+      "tags": [
+        ".NET Core",
+        "Azure Functions",
+        "Azure SQL",
+        "Data Factory",
+        "Dapper"
+      ],
+      "areas": [
+        ".NET",
+        "Azure",
+        "Backend",
+        "Data",
+        "Integration"
       ]
     },
     {
@@ -207,6 +386,19 @@
         "- Contributed to CI/CD automation by configuring Jenkins pipelines for build and deployment processes.",
         "### Business Impact",
         "The platform enabled government officials to securely manage citizenship-by-investment applications, streamline document processing workflows, and improve operational efficiency for applicant review and approval processes."
+      ],
+      "badge": "Government",
+      "visual": "document",
+      "tags": [
+        "ASP.NET MVC",
+        "Entity Framework",
+        "SQL Server",
+        "Jenkins"
+      ],
+      "areas": [
+        ".NET",
+        "Backend",
+        "Data"
       ]
     }
   ],
@@ -262,16 +454,27 @@
   ],
   "awards": [
     {
+      "name": "Ace of the Project",
       "title": "Received Ace of the Project award for outstanding performance in the month of December 2025.",
-      "image": ""
+      "organization": "Global Logic",
+      "date": "Dec 2025",
+      "icon": "trophy",
+      "image": "assets/awards/ace-of-the-project.jpg"
     },
     {
+      "name": "Spot Award",
       "title": "Got Spot Award for the month of November 2024.",
-      "image": ""
+      "organization": "Global Logic",
+      "date": "Nov 2024",
+      "icon": "award",
+      "image": "assets/awards/spot-award.jpg"
     },
     {
+      "name": "Star Performer & TCS Gems",
       "title": "Awarded Star Performer for consecutive quarter and received TCS Gems.",
-      "image": ""
+      "organization": "TCS",
+      "icon": "star",
+      "image": "assets/awards/tcs-star-performer.jpg"
     }
   ],
   "links": [
@@ -307,5 +510,32 @@
       "name": "Contact",
       "href": "#contact"
     }
+  ],
+  "stats": [
+    {
+      "value": "6.5+",
+      "label": "Years experience",
+      "icon": "layers"
+    },
+    {
+      "value": "15+",
+      "label": "Projects delivered",
+      "icon": "code"
+    },
+    {
+      "value": "5+",
+      "label": "Certifications",
+      "icon": "award"
+    },
+    {
+      "value": "3+",
+      "label": "Client engagements",
+      "icon": "users"
+    }
+  ],
+  "currentlyBuilding": [
+    "Enhancing my portfolio experience",
+    "Learning React with TypeScript",
+    "Exploring AI & RAG use cases"
   ]
 }
