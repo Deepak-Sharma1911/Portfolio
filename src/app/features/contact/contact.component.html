@@ -3,9 +3,6 @@
         <div>
             <app-section-header endpoint="/contact" title="Get in touch"
                 subtitle="Email or call, or connect on LinkedIn"></app-section-header>
-            <p *ngIf="personalInfo?.quote" class="-mt-4 max-w-xl text-[15px] leading-7 text-fg-3">
-                {{ unquote(personalInfo?.quote) }}
-            </p>
         </div>
 
         <div *ngIf="personalInfo" class="rounded-2xl border border-line bg-card">

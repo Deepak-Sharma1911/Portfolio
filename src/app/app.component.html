@@ -1,11 +1,18 @@
 <div *ngIf="portfolioData$ | async as data; else loading" class="relative">
-  <app-navbar [links]="data.links" [name]="data.personal.name"></app-navbar>
+  <!-- Frosted sidebar on laptops and up; phones and tablets use the floating pill and its menu -->
+  <app-sidebar-nav [links]="data.links" [name]="data.personal.name" [role]="data.personal.role"></app-sidebar-nav>
+  <div class="lg:hidden">
+    <app-navbar [links]="data.links" [name]="data.personal.name"></app-navbar>
+  </div>
 
-  <main class="min-h-screen">
-    <router-outlet></router-outlet>
-  </main>
+  <!-- Content clears the collapsed sidebar (80px plus a 16px gap each side); expanding slides over it -->
+  <div class="lg:pl-[112px]">
+    <main class="min-h-screen">
+      <router-outlet></router-outlet>
+    </main>
 
-  <app-footer [name]="data.personal.name" [year]="data.personal.copyrightYear"></app-footer>
+    <app-footer [name]="data.personal.name" [year]="data.personal.copyrightYear"></app-footer>
+  </div>
 </div>
 
 <ng-template #loading>

@@ -11,6 +11,12 @@ import { Slide } from '../../core/models/portfolio.models';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   @Input() slides: Slide[] = [];
+  /** The career objective from details.json, shown under the slides */
+  @Input() set quote(text: string | undefined) {
+    // The data stores it wrapped in literal quote marks
+    this.objective = (text ?? '').replace(/^["“]|["”]$/g, '').trim();
+  }
+  objective = '';
   currentSlide = 0;
   /** Time each slide stays up, in ms. The active track fills over this time. */
   readonly slideInterval = 5000;
