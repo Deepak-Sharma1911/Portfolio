@@ -9,7 +9,7 @@
     </a>
 
     <header class="mt-12">
-      <p class="font-mono text-xs text-fg-3"><span class="text-accent">GET</span> /projects/{{ project.id }}</p>
+      <p class="font-mono text-xs text-fg-3"><span class="text-accent-ink">GET</span> /projects/{{ project.id }}</p>
       <h1 class="mt-4 text-[32px] md:text-[44px] leading-[1.1] font-medium tracking-[-0.02em] text-fg">
         {{ project.title }}
       </h1>
@@ -18,7 +18,7 @@
     </header>
 
     <div class="mt-12 h-56 md:h-72 rounded-2xl border border-line bg-deep flex items-center justify-center">
-      <span class="h-24 md:h-28 px-6 inline-flex items-center rounded-xl bg-fg">
+      <span class="h-24 md:h-28 px-6 inline-flex items-center rounded-xl bg-plate">
         <img [src]="project.image" alt="{{ project.title }} logo" class="h-14 md:h-16 w-auto max-w-[280px] object-contain" />
       </span>
     </div>

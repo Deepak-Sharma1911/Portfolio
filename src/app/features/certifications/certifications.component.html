@@ -9,7 +9,7 @@
 
                 <!-- Hover preview of the badge or certificate, on wide screens -->
                 <div *ngIf="cert.image" aria-hidden="true"
-                    class="pointer-events-none hidden lg:block absolute bottom-full left-6 mb-3 z-20 w-72 rounded-xl border border-line-strong bg-raised p-2 shadow-[0_16px_40px_rgba(0,0,0,0.45)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-200">
+                    class="pointer-events-none hidden lg:block absolute bottom-full left-6 mb-3 z-20 w-72 rounded-xl border border-line-strong bg-raised p-2 shadow-pop opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-200">
                     <img [src]="cert.image" alt="" class="w-full h-auto rounded-lg" loading="lazy" />
                 </div>
 

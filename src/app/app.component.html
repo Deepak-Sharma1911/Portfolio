@@ -1,6 +1,11 @@
 <div *ngIf="portfolioData$ | async as data; else loading" class="relative">
   <!-- Frosted sidebar on laptops and up; phones and tablets use the floating pill and its menu -->
   <app-sidebar-nav [links]="data.links" [name]="data.personal.name" [role]="data.personal.role"></app-sidebar-nav>
+  <!-- Theme switcher, top-right on laptops and up (phones have it inside the pill) -->
+  <div class="hidden lg:block fixed top-4 right-4 z-50">
+    <app-theme-toggle></app-theme-toggle>
+  </div>
+
   <div class="lg:hidden">
     <app-navbar [links]="data.links" [name]="data.personal.name"></app-navbar>
   </div>

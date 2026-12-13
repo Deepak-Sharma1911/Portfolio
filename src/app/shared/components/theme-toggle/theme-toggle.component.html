@@ -1,0 +1,21 @@
+<div *ngIf="theme$ | async as theme" role="group" aria-label="Colour theme"
+    class="inline-flex items-center gap-0.5 p-1 rounded-full"
+    [ngClass]="bare ? 'bg-raised/60' : 'border border-line bg-card/90 backdrop-blur-sm shadow-float'">
+    <button type="button" (click)="set('light')" [attr.aria-pressed]="theme === 'light'" aria-label="Light mode" title="Light mode"
+        class="w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors duration-200 motion-reduce:transition-none"
+        [ngClass]="theme === 'light' ? 'bg-accent text-on-accent' : 'text-fg-2 hover:text-fg hover:bg-raised'">
+        <!-- Lucide sun -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+    </button>
+    <button type="button" (click)="set('dark')" [attr.aria-pressed]="theme === 'dark'" aria-label="Dark mode" title="Dark mode"
+        class="w-8 h-8 inline-flex items-center justify-center rounded-full transition-colors duration-200 motion-reduce:transition-none"
+        [ngClass]="theme === 'dark' ? 'bg-accent text-on-accent' : 'text-fg-2 hover:text-fg hover:bg-raised'">
+        <!-- Lucide moon -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+    </button>
+</div>
