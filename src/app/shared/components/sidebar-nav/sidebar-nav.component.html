@@ -1,4 +1,4 @@
-<aside class="hidden lg:flex fixed top-4 bottom-4 left-4 z-50 flex-col overflow-hidden rounded-[40px] border border-line bg-deep shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-[width] duration-300 ease-out motion-reduce:transition-none"
+<aside class="hidden lg:flex fixed top-4 bottom-4 left-4 z-50 flex-col overflow-hidden rounded-[40px] border border-line bg-sidebar shadow-float transition-[width] duration-300 ease-out motion-reduce:transition-none"
     [ngClass]="expanded ? 'w-[296px]' : 'w-20'"
     (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave()"
     (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
@@ -8,7 +8,7 @@
         <div class="flex items-center gap-4 h-12">
             <button type="button" (click)="toggle()" [attr.aria-expanded]="expanded"
                 [attr.aria-label]="expanded ? 'Collapse navigation' : 'Expand navigation'"
-                class="shrink-0 w-12 h-12 rounded-full border-2 border-accent text-accent text-base font-semibold inline-flex items-center justify-center hover:bg-accent/10 transition-colors duration-150">
+                class="shrink-0 w-12 h-12 rounded-full border-2 border-accent text-accent-ink text-base font-semibold inline-flex items-center justify-center hover:bg-accent/10 transition-colors duration-150">
                 {{ initials }}
             </button>
             <div class="min-w-0 transition-opacity duration-200 motion-reduce:transition-none"
@@ -32,7 +32,7 @@
                     <!-- Icon well: a perfect 48px gold circle for the active section while collapsed -->
                     <span class="shrink-0 w-12 h-12 rounded-full inline-flex items-center justify-center transition-colors duration-200 motion-reduce:transition-none"
                         [ngClass]="activeHref === link.href
-                            ? (expanded ? 'text-accent' : 'bg-accent text-canvas')
+                            ? (expanded ? 'text-accent-ink' : 'bg-accent text-on-accent')
                             : ('text-fg-2 group-hover:text-fg' + (expanded ? '' : ' group-hover:bg-raised'))">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -51,7 +51,7 @@
     <div class="mx-4 h-px bg-line" aria-hidden="true"></div>
     <div class="px-4 py-8">
         <a href="#contact" (click)="scrollTo('#contact', $event)" aria-label="Get in touch"
-            class="h-12 rounded-full bg-accent text-canvas inline-flex items-center justify-center gap-2 overflow-hidden hover:bg-[#ebb86f] transition-[width,background-color] duration-300 ease-out motion-reduce:transition-none"
+            class="h-12 rounded-full bg-accent text-on-accent inline-flex items-center justify-center gap-2 overflow-hidden hover:bg-accent-hover hover:text-on-accent-hover transition-[width,background-color,color] duration-300 ease-out motion-reduce:transition-none"
             [ngClass]="expanded ? 'w-full' : 'w-12'">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
