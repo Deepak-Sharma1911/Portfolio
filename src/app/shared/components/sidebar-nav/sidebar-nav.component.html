@@ -47,12 +47,14 @@
         </ul>
     </nav>
 
-    <!-- The one action: a gold circle collapsed, a full-width pill expanded -->
+    <!-- The one action: a soft gold circle collapsed, a solid full-width pill expanded -->
     <div class="mx-4 h-px bg-line" aria-hidden="true"></div>
     <div class="px-4 py-8">
         <a href="#contact" (click)="scrollTo('#contact', $event)" aria-label="Get in touch"
-            class="h-12 rounded-full bg-accent text-on-accent inline-flex items-center justify-center gap-2 overflow-hidden hover:bg-accent-hover hover:text-on-accent-hover transition-[width,background-color,color] duration-300 ease-out motion-reduce:transition-none"
-            [ngClass]="expanded ? 'w-full' : 'w-12'">
+            class="h-12 rounded-full inline-flex items-center justify-center gap-2 overflow-hidden transition-[width,background-color,color] duration-300 ease-out motion-reduce:transition-none"
+            [ngClass]="expanded
+                ? 'w-full bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent-hover'
+                : 'w-12 bg-accent/15 text-accent-ink hover:bg-accent hover:text-on-accent'">
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path *ngFor="let d of sendIcon" [attr.d]="d" />

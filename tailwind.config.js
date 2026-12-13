@@ -33,10 +33,12 @@ module.exports = {
         },
         name: 'rgb(var(--c-name) / <alpha-value>)',
         ok: 'rgb(var(--c-ok) / <alpha-value>)',
+        danger: 'rgb(var(--c-danger) / <alpha-value>)',
       },
       boxShadow: {
         float: 'var(--shadow-float)',
         pop: 'var(--shadow-pop)',
+        soft: 'var(--shadow-soft)',
       },
       fontFamily: {
         sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],

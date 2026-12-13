@@ -1,23 +1,116 @@
 <section id="achievements" class="page-section">
     <div class="page-container">
-        <app-section-header endpoint="/achievements" title="Awards"
-            subtitle="Recognition from project teams at Global Logic and TCS"></app-section-header>
 
-        <ul class="border-b border-line">
-            <li *ngFor="let award of awards"
-                class="group relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-8 py-5 border-t border-line">
+        <!-- Heading, with a trophy between laurels on the right on laptops and up -->
+        <div class="mb-12 flex items-end justify-between gap-10">
+            <header class="max-w-2xl min-w-0">
+                <p class="flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em] text-fg-2">
+                    Awards &amp; Recognition
+                    <span class="h-0.5 w-16 rounded-full bg-accent" aria-hidden="true"></span>
+                </p>
+                <h2 class="mt-5 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-fg [overflow-wrap:break-word]">
+                    Awards &amp; <span class="text-name">Recognition</span>
+                </h2>
+                <p class="mt-4 text-base md:text-lg leading-relaxed text-fg-2">
+                    Key recognitions and appreciations for my contributions, leadership and impact.
+                </p>
+            </header>
 
-                <!-- Hover preview of the award photo, on wide screens -->
-                <div *ngIf="award.image" aria-hidden="true"
-                    class="pointer-events-none hidden lg:block absolute bottom-full right-0 mb-2 z-20 w-80 rounded-xl border border-line-strong bg-raised p-2 shadow-pop opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-200">
-                    <img [src]="award.image" alt="" class="w-full h-auto rounded-lg" loading="lazy" />
-                </div>
+            <svg class="hidden lg:block shrink-0 w-[280px] xl:w-[320px] h-auto" viewBox="0 0 320 170" fill="none" aria-hidden="true"
+                stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="160" cy="128" rx="150" ry="40" class="fill-accent/[0.07]" />
+                <!-- Laurels -->
+                <g class="fill-accent/15 stroke-accent/70" stroke-width="1.5">
+                    <path d="M78 156C56 126 54 92 70 62" fill="none" />
+                    <path d="M70 140c-13-1-20-9-21-18 11 1 19 8 21 18zM64 116c-13-3-18-12-17-21 10 3 16 11 17 21zM64 92c-11-5-14-14-11-22 9 4 13 13 11 22zM70 70c-8-7-9-16-4-22 7 6 8 15 4 22z" />
+                    <path d="M242 156c22-30 24-64 8-94" fill="none" />
+                    <path d="M250 140c13-1 20-9 21-18-11 1-19 8-21 18zM256 116c13-3 18-12 17-21-10 3-16 11-17 21zM256 92c11-5 14-14 11-22-9 4-13 13-11 22zM250 70c8-7 9-16 4-22-7 6-8 15-4 22z" />
+                </g>
+                <!-- Sparkle lines above the cup -->
+                <path d="M160 8v12M136 16l6 9M184 16l-6 9" class="stroke-accent" stroke-width="2.5" />
+                <!-- Trophy -->
+                <path d="M122 46h-14a14 14 0 0 0 16 22M198 46h14a14 14 0 0 1-16 22" class="stroke-accent-ink" stroke-width="3" />
+                <path d="M122 34h76v30a38 38 0 0 1-76 0z" class="fill-accent stroke-accent-ink" stroke-width="2.5" />
+                <path d="m160 48 4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3-9.3-4.9-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z" class="fill-card" />
+                <path d="M152 102h16v18h-16z" class="fill-accent/70 stroke-accent-ink" stroke-width="2" />
+                <path d="M134 120h52l4 16h-60z" class="fill-accent stroke-accent-ink" stroke-width="2.5" />
+                <path d="M120 140h80" class="stroke-accent-ink" stroke-width="3" />
+            </svg>
+        </div>
 
-                <p class="text-[15px] leading-6 text-fg-2 max-w-3xl">{{ award.title }}</p>
-                <button *ngIf="award.image" type="button" class="btn-small shrink-0 self-start sm:self-auto" (click)="open = award">View award</button>
-            </li>
-        </ul>
+        <!-- Timeline: gold line and markers, the year in a soft badge, then the card -->
+        <div class="relative">
+            <span class="absolute left-[9px] top-3 bottom-3 w-0.5 rounded-full bg-accent/40" aria-hidden="true"></span>
+
+            <ol class="flex flex-col gap-5">
+                <li *ngFor="let award of awards"
+                    class="group relative pl-9 md:pl-10 md:grid md:grid-cols-[84px_minmax(0,1fr)] md:gap-5 md:items-center">
+                    <span class="absolute left-0 top-1.5 md:top-1/2 md:-translate-y-1/2 w-5 h-5 rounded-full bg-accent ring-4 ring-canvas" aria-hidden="true"></span>
+
+                    <!-- Year badge; kept as an empty slot when the data has no date so cards stay aligned -->
+                    <div class="mb-3 md:mb-0">
+                        <span *ngIf="year(award) as y" class="h-9 px-4 inline-flex items-center rounded-full bg-accent/15 text-base font-semibold text-accent-ink tabular-nums">{{ y }}</span>
+                    </div>
+
+                    <article
+                        class="relative grid grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,240px)] gap-x-5 gap-y-4 items-center rounded-[18px] border border-line bg-card p-5 md:p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-float hover:border-line-strong focus-within:border-line-strong motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+
+                        <!-- Hover preview of the award photo or certificate, on wide screens -->
+                        <div *ngIf="hasImage(award)" aria-hidden="true"
+                            class="pointer-events-none hidden lg:block absolute bottom-full right-6 mb-3 z-20 w-80 rounded-xl border border-line-strong bg-raised p-2 shadow-pop opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-[opacity,transform] duration-200">
+                            <img [src]="award.image" alt="" class="w-full h-auto rounded-lg" loading="lazy" />
+                        </div>
+
+                        <!-- Icon -->
+                        <span class="self-start w-14 h-14 rounded-2xl bg-accent/15 text-accent-ink inline-flex items-center justify-center" aria-hidden="true">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path *ngFor="let d of icon(award.icon)" [attr.d]="d" />
+                            </svg>
+                        </span>
+
+                        <!-- The award and its original description -->
+                        <div class="min-w-0">
+                            <h3 class="text-xl font-semibold tracking-[-0.01em] text-fg">{{ award.name || award.title }}</h3>
+                            <p *ngIf="award.name" class="mt-1 text-[15px] leading-6 text-fg-2">{{ award.title }}</p>
+                            <button *ngIf="hasImage(award)" type="button" (click)="open = award"
+                                class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-accent-ink hover:text-accent-hover transition-colors duration-150"
+                                [attr.aria-label]="'View certificate for ' + (award.name || award.title)">
+                                <!-- Lucide image -->
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M11 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" /><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21" />
+                                </svg>
+                                View certificate
+                            </button>
+                        </div>
+
+                        <!-- Who gave it, and when -->
+                        <div *ngIf="award.organization || award.date"
+                            class="col-span-2 lg:col-span-1 flex items-center gap-4 border-t border-line pt-4 lg:border-t-0 lg:pt-0 lg:border-l lg:pl-6 lg:self-stretch">
+                            <span *ngIf="award.organization" class="shrink-0 w-14 h-14 rounded-2xl bg-accent/10 inline-flex flex-col items-center justify-center" aria-hidden="true">
+                                <span class="text-lg font-bold tracking-[-0.02em] text-fg leading-none">{{ monogram(award.organization) }}</span>
+                                <span class="mt-1 h-0.5 w-4 rounded-full bg-accent"></span>
+                            </span>
+                            <div class="min-w-0">
+                                <p *ngIf="award.organization" class="text-[15px] font-semibold text-fg">{{ award.organization }}</p>
+                                <p *ngIf="award.date" class="mt-1 flex items-center gap-2 text-sm text-fg-2">
+                                    <!-- Lucide calendar -->
+                                    <svg class="w-4 h-4 shrink-0 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M8 2v4M16 2v4M3 10h18" /><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                                    </svg>
+                                    {{ award.date }}
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+        </div>
     </div>
 </section>
 
-<app-lightbox *ngIf="open?.image" [src]="open!.image!" [alt]="open!.title" [caption]="open!.title" (closed)="open = null"></app-lightbox>
+<app-lightbox *ngIf="open?.image" [src]="open!.image!" [alt]="open!.name || open!.title"
+    [caption]="(open!.name ? open!.name + ', ' : '') + (open!.organization || '') + (open!.date ? ', ' + open!.date : '')"
+    (closed)="open = null"></app-lightbox>

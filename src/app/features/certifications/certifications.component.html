@@ -1,11 +1,47 @@
 <section id="certifications" class="page-section">
     <div class="page-container">
-        <app-section-header endpoint="/certifications" title="Certifications"
-            subtitle="Cloud and platform certifications, each with its public verification"></app-section-header>
 
-        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Heading, with a certificate and its seal on the right on laptops and up -->
+        <div class="mb-12 flex items-end justify-between gap-10">
+            <header class="max-w-2xl min-w-0">
+                <p class="flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em] text-fg-2">
+                    Certifications
+                    <span class="h-0.5 w-16 rounded-full bg-accent" aria-hidden="true"></span>
+                </p>
+                <h2 class="mt-5 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-fg [overflow-wrap:break-word]">
+                    Certifica<span class="text-name">tions</span>
+                </h2>
+                <p class="mt-4 text-base md:text-lg leading-relaxed text-fg-2">
+                    Professional certifications that validate my skills and expertise in cloud, development and modern technologies.
+                </p>
+            </header>
+
+            <svg class="hidden lg:block shrink-0 w-[300px] xl:w-[340px] h-auto" viewBox="0 0 340 170" fill="none" aria-hidden="true"
+                stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="180" cy="120" rx="160" ry="48" class="fill-accent/[0.07]" />
+                <!-- Laurels either side -->
+                <g class="fill-accent/15 stroke-accent/70" stroke-width="1.5">
+                    <path d="M58 150C40 120 40 90 56 62" fill="none" />
+                    <path d="M50 134c-12-2-18-10-18-18 10 2 17 9 18 18zM46 112c-12-4-16-13-14-21 9 4 14 12 14 21zM48 90c-10-6-12-15-8-22 8 5 11 14 8 22z" />
+                    <path d="M282 150c18-30 18-60 2-88" fill="none" />
+                    <path d="M290 134c12-2 18-10 18-18-10 2-17 9-18 18zM294 112c12-4 16-13 14-21-9 4-14 12-14 21zM292 90c10-6 12-15 8-22-8 5-11 14-8 22z" />
+                </g>
+                <!-- The certificate -->
+                <rect x="80" y="14" width="180" height="128" rx="6" class="fill-card stroke-accent-ink" stroke-width="2.5" />
+                <rect x="90" y="24" width="160" height="108" rx="3" class="stroke-accent/50" stroke-width="1.25" stroke-dasharray="3 4" />
+                <path d="M108 50h96M108 68h72M108 86h84M108 104h48" class="stroke-accent-ink/70" stroke-width="2.5" />
+                <!-- Seal with ribbons -->
+                <path d="M222 126l-8 30 12-8 8 12 6-30M246 126l8 30-12-8-8 12-6-30" class="fill-accent/70 stroke-accent-ink" stroke-width="1.5" />
+                <circle cx="234" cy="112" r="22" class="fill-accent stroke-accent-ink" stroke-width="2" />
+                <circle cx="234" cy="112" r="15" class="stroke-card" stroke-width="1.5" />
+                <path d="m234 102 3 6.2 6.8 1-5 4.8 1.2 6.7-6-3.2-6 3.2 1.2-6.7-5-4.8 6.8-1z" class="fill-card" />
+            </svg>
+        </div>
+
+        <!-- Three across on desktop, two on tablets, one on phones -->
+        <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             <li *ngFor="let cert of certifications"
-                class="group relative flex flex-col rounded-2xl border border-line bg-card p-6 hover:border-line-strong focus-within:border-line-strong transition-colors duration-150">
+                class="group relative flex flex-col rounded-[18px] border border-line bg-card p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:shadow-float hover:border-line-strong focus-within:border-line-strong motion-reduce:transition-none motion-reduce:hover:translate-y-0">
 
                 <!-- Hover preview of the badge or certificate, on wide screens -->
                 <div *ngIf="cert.image" aria-hidden="true"
@@ -13,18 +49,65 @@
                     <img [src]="cert.image" alt="" class="w-full h-auto rounded-lg" loading="lazy" />
                 </div>
 
-                <div class="flex items-start justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <!-- Provider mark, drawn in the theme's gold and ink -->
+                    <span class="shrink-0 w-16 h-16 rounded-2xl bg-accent/15 inline-flex items-center justify-center" aria-hidden="true"
+                        [ngSwitch]="provider(cert)">
+                        <svg *ngSwitchCase="'microsoft'" class="w-8 h-8" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="9.5" height="9.5" class="fill-accent-ink" />
+                            <rect x="12.5" y="2" width="9.5" height="9.5" class="fill-accent" />
+                            <rect x="2" y="12.5" width="9.5" height="9.5" class="fill-accent/60" />
+                            <rect x="12.5" y="12.5" width="9.5" height="9.5" class="fill-accent-ink/60" />
+                        </svg>
+                        <svg *ngSwitchCase="'aws'" class="w-11 h-8" viewBox="0 0 48 32" fill="none">
+                            <text x="24" y="18" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="-0.5" class="fill-fg">aws</text>
+                            <path d="M9 22c9 5.5 21 5.5 29 0M34 20.5l4.2 1.5-1.6 4" class="stroke-accent" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <svg *ngSwitchCase="'github'" class="w-8 h-8 text-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                            <path d="M9 18c-4.51 2-5-2-7-2" />
+                        </svg>
+                        <span *ngSwitchDefault class="text-xl font-bold text-fg">{{ initials(cert.issuer) }}</span>
+                    </span>
+
                     <div class="min-w-0">
-                        <h3 class="text-[15px] font-medium text-fg">{{ cert.title }}</h3>
-                        <p class="mt-1 text-sm text-fg-2">{{ cert.issuer }}</p>
+                        <h3 class="text-[17px] leading-snug font-semibold text-fg [overflow-wrap:break-word]"><ng-container *ngIf="titleParts(cert) as t">{{ t[0] + (t[1] ? ' ' : '') }}<span *ngIf="t[1]" class="whitespace-nowrap">{{ t[1] }}</span></ng-container></h3>
+                        <p class="mt-1 text-sm text-fg-2">{{ issuerName(cert) }}</p>
+                        <p class="mt-2 flex items-center gap-2 text-sm text-fg">
+                            <!-- Lucide calendar -->
+                            <svg class="w-4 h-4 shrink-0 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M8 2v4M16 2v4M3 10h18" /><path d="M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                            </svg>
+                            Issued: {{ cert.date }}
+                        </p>
+                        <span *ngIf="badge(cert) as b" class="mt-3 h-7 px-3 inline-flex items-center rounded-full bg-accent/15 text-[13px] font-medium text-accent-ink">{{ b }}</span>
                     </div>
-                    <span class="font-mono text-xs leading-6 text-fg-3 tabular-nums whitespace-nowrap">{{ cert.date }}</span>
                 </div>
 
-                <div *ngIf="cert.image || cert.link" class="mt-5 flex flex-wrap gap-2">
-                    <button *ngIf="cert.image" type="button" class="btn-small" (click)="open = cert">View certificate</button>
-                    <a *ngIf="cert.link" [href]="cert.link" target="_blank" rel="noopener noreferrer" class="btn-small"
-                        [attr.aria-label]="'Verify ' + cert.title + ' (opens in a new tab)'">Verify</a>
+                <!-- Credential actions, only for what the data actually has -->
+                <div *ngIf="hasLink(cert) || cert.image" class="mt-auto pt-5">
+                    <div class="pt-4 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <a *ngIf="hasLink(cert)" [href]="cert.link" target="_blank" rel="noopener noreferrer"
+                            [attr.aria-label]="'View credential for ' + cert.title + ' (opens in a new tab)'"
+                            class="group/link inline-flex items-center gap-2 text-[15px] font-medium text-accent-ink hover:text-accent-hover transition-colors duration-150">
+                            <!-- Lucide external-link -->
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            </svg>
+                            View credential
+                            <svg class="w-4 h-4 transition-transform duration-150 group-hover/link:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                        <button *ngIf="cert.image" type="button" (click)="open = cert"
+                            class="text-[15px] font-medium text-fg-2 hover:text-fg underline decoration-line-strong underline-offset-4 transition-colors duration-150">
+                            View certificate
+                        </button>
+                    </div>
                 </div>
             </li>
         </ul>

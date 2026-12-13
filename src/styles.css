@@ -27,11 +27,13 @@
   --c-accent-ink: 229 173 85;    /* gold as text */
   --c-on-accent: 20 19 17;       /* text on a gold fill */
   --c-on-accent-hover: 20 19 17;
-  --c-name: 245 241 232;         /* the hero name */
+  --c-name: 229 173 85;          /* #E5AD55  the hero name, gold */
   --c-ok: 127 191 142;
+  --c-danger: 248 113 113;       /* #F87171  form errors */
   --c-focus: 229 173 85;
   --shadow-float: 0 12px 32px rgb(0 0 0 / 0.35);
   --shadow-pop: 0 16px 40px rgb(0 0 0 / 0.45);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 12px rgb(0 0 0 / 0.15);
 }
 
 :root[data-theme='light'] {
@@ -40,7 +42,7 @@
   --c-canvas: 255 251 246;       /* #FFFBF6  page background */
   --c-card: 255 249 238;         /* #FFF9EE  cards */
   --c-raised: 247 238 223;       /* #F7EEDF  hover and elevated elements */
-  --c-sidebar: 255 249 238;      /* #FFF9EE  sidebar */
+  --c-sidebar: 255 255 255;      /* #FFFFFF  sidebar, white on the ivory page */
   --c-plate: 255 253 249;        /* #FFFDF9  plate behind project logos */
   --c-line: 232 220 200;         /* #E8DCC8  borders and dividers */
   --c-line-strong: 214 196 164;  /* #D6C4A4  hover borders */
@@ -54,9 +56,11 @@
   --c-on-accent-hover: 255 251 246; /* ivory on the darker hover gold */
   --c-name: 181 121 28;          /* #B5791C  the hero name, large text */
   --c-ok: 47 125 74;
+  --c-danger: 185 28 28;         /* #B91C1C  form errors (6.0:1 on ivory) */
   --c-focus: 139 111 61;
   --shadow-float: 0 10px 28px rgb(139 111 61 / 0.12);
   --shadow-pop: 0 14px 36px rgb(139 111 61 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(139 111 61 / 0.06), 0 4px 14px rgb(139 111 61 / 0.06);
 }
 
 html {
@@ -90,8 +94,8 @@ section[id] {
 }
 
 @media (min-width: 1024px) {
-  /* No top bar beside the sidebar, so sections only need a little air */
-  section[id] { scroll-margin-top: 24px; }
+  /* Clears the 88px sticky header beside the sidebar */
+  section[id] { scroll-margin-top: 104px; }
 }
 
 @layer components {

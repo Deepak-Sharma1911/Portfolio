@@ -1,22 +1,25 @@
 <div *ngIf="portfolioData$ | async as data; else loading" class="relative">
   <!-- Frosted sidebar on laptops and up; phones and tablets use the floating pill and its menu -->
   <app-sidebar-nav [links]="data.links" [name]="data.personal.name" [role]="data.personal.role"></app-sidebar-nav>
-  <!-- Theme switcher, top-right on laptops and up (phones have it inside the pill) -->
-  <div class="hidden lg:block fixed top-4 right-4 z-50">
-    <app-theme-toggle></app-theme-toggle>
-  </div>
-
   <div class="lg:hidden">
     <app-navbar [links]="data.links" [name]="data.personal.name"></app-navbar>
   </div>
 
   <!-- Content clears the collapsed sidebar (80px plus a 16px gap each side); expanding slides over it -->
   <div class="lg:pl-[112px]">
+    <!-- Header with the theme switch and profile links, laptops and up (phones have the toggle inside the pill) -->
+    <div class="hidden lg:block sticky top-0 z-40">
+      <app-top-bar [name]="data.personal.name" [role]="data.personal.role"
+        [github]="data.personal.github" [linkedin]="data.personal.linkedin"></app-top-bar>
+    </div>
+
     <main class="min-h-screen">
       <router-outlet></router-outlet>
     </main>
 
-    <app-footer [name]="data.personal.name" [year]="data.personal.copyrightYear"></app-footer>
+    <app-footer [name]="data.personal.name" [year]="data.personal.copyrightYear" [role]="data.personal.role"
+      [tagline]="data.personal.tagline" [email]="data.personal.email" [github]="data.personal.github"
+      [linkedin]="data.personal.linkedin" [links]="data.links"></app-footer>
   </div>
 </div>
 

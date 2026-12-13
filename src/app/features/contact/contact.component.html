@@ -1,39 +1,215 @@
 <section id="contact" class="page-section">
-    <div class="page-container grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        <div>
-            <app-section-header endpoint="/contact" title="Get in touch"
-                subtitle="Email or call, or connect on LinkedIn"></app-section-header>
+    <div class="page-container">
+
+        <!-- Heading, with an envelope and a paper plane on the right on laptops and up -->
+        <div class="mb-12 flex items-end justify-between gap-10">
+            <header class="max-w-2xl min-w-0">
+                <p class="flex items-center gap-4 text-[13px] font-medium uppercase tracking-[0.2em] text-fg-2">
+                    Get in touch
+                    <span class="h-0.5 w-16 rounded-full bg-accent" aria-hidden="true"></span>
+                </p>
+                <h2 class="mt-5 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-fg [overflow-wrap:break-word]">
+                    Let’s <span class="text-name">Get in Touch</span>
+                </h2>
+                <p class="mt-4 text-base md:text-lg leading-relaxed text-fg-2">
+                    Have a project idea, opportunity or just want to connect? I’d love to hear from you.
+                </p>
+            </header>
+
+            <svg class="hidden lg:block shrink-0 w-[280px] xl:w-[320px] h-auto" viewBox="0 0 320 160" fill="none" aria-hidden="true"
+                stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="150" cy="122" rx="140" ry="34" class="fill-accent/[0.07]" />
+                <!-- Sparks above the envelope -->
+                <path d="M64 30l8 10M82 20v12M46 46l11 5" class="stroke-accent" stroke-width="2.5" />
+                <!-- Letter half out of its envelope -->
+                <path d="M74 70V44a4 4 0 0 1 4-4h80a4 4 0 0 1 4 4v26" class="fill-card stroke-accent-ink" stroke-width="2.5" />
+                <path d="M88 56h56M88 68h44" class="stroke-accent-ink/60" stroke-width="2.5" />
+                <path d="M58 72a6 6 0 0 1 6-6h108a6 6 0 0 1 6 6v62a6 6 0 0 1-6 6H64a6 6 0 0 1-6-6z" class="fill-accent/20 stroke-accent-ink" stroke-width="2.5" />
+                <path d="M60 70l58 42 58-42M60 138l42-34M176 138l-42-34" class="stroke-accent-ink" stroke-width="2.5" />
+                <!-- Paper plane and its dashed trail -->
+                <path d="M184 112c26-6 42-24 56-48" class="stroke-accent/70" stroke-width="2" stroke-dasharray="5 6" />
+                <path d="M300 20 232 46l24 10z" class="fill-accent/30 stroke-accent-ink" stroke-width="2.5" />
+                <path d="M300 20l-44 36 8 24z" class="fill-accent stroke-accent-ink" stroke-width="2.5" />
+                <path d="M256 56l12 4" class="stroke-accent-ink" stroke-width="2" />
+            </svg>
         </div>
 
-        <div *ngIf="personalInfo" class="rounded-2xl border border-line bg-card">
-            <div class="px-6 py-5 flex items-center justify-between gap-4">
-                <div class="min-w-0">
-                    <p class="text-xs text-fg-3">Email</p>
-                    <a [href]="'mailto:' + personalInfo.email" class="mt-1 block text-[15px] text-fg truncate hover:text-accent-ink transition-colors duration-150">{{ personalInfo.email }}</a>
+        <div *ngIf="personalInfo" class="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 items-start">
+
+            <!-- Left: contact details, then profiles -->
+            <div class="flex flex-col gap-6 min-w-0">
+                <ul class="rounded-[18px] border border-line bg-card px-5 md:px-6 shadow-soft divide-y divide-line">
+                    <li class="py-5 flex items-center gap-4">
+                        <span class="shrink-0 w-14 h-14 rounded-2xl bg-accent/15 text-accent-ink inline-flex items-center justify-center" aria-hidden="true">
+                            <!-- Lucide mail -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><path d="m22 7-10 5L2 7" />
+                            </svg>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-base font-semibold text-fg">Email</p>
+                            <a [href]="'mailto:' + personalInfo.email" class="mt-0.5 block text-[15px] text-fg-2 [overflow-wrap:anywhere] hover:text-accent-ink transition-colors duration-150">{{ personalInfo.email }}</a>
+                        </div>
+                        <button type="button" (click)="copyToClipboard(personalInfo.email, 'email')"
+                            class="shrink-0 w-11 h-11 rounded-full inline-flex items-center justify-center text-accent-ink hover:bg-accent/15 transition-colors duration-150"
+                            [attr.aria-label]="copiedStr === 'email' ? 'Email copied' : 'Copy email address'" [attr.title]="copiedStr === 'email' ? 'Copied' : 'Copy'">
+                            <ng-container *ngTemplateOutlet="copyIcon; context: { done: copiedStr === 'email' }"></ng-container>
+                        </button>
+                    </li>
+
+                    <li *ngIf="personalInfo.phone" class="py-5 flex items-center gap-4">
+                        <span class="shrink-0 w-14 h-14 rounded-2xl bg-accent/15 text-accent-ink inline-flex items-center justify-center" aria-hidden="true">
+                            <!-- Lucide phone -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-base font-semibold text-fg">Phone</p>
+                            <a [href]="'tel:' + personalInfo.phone.replace(' ', '')" class="mt-0.5 block text-[15px] text-fg-2 tabular-nums hover:text-accent-ink transition-colors duration-150">{{ personalInfo.phone }}</a>
+                        </div>
+                        <button type="button" (click)="copyToClipboard(personalInfo.phone, 'phone')"
+                            class="shrink-0 w-11 h-11 rounded-full inline-flex items-center justify-center text-accent-ink hover:bg-accent/15 transition-colors duration-150"
+                            [attr.aria-label]="copiedStr === 'phone' ? 'Phone number copied' : 'Copy phone number'" [attr.title]="copiedStr === 'phone' ? 'Copied' : 'Copy'">
+                            <ng-container *ngTemplateOutlet="copyIcon; context: { done: copiedStr === 'phone' }"></ng-container>
+                        </button>
+                    </li>
+
+                    <li *ngIf="personalInfo.location" class="py-5 flex items-center gap-4">
+                        <span class="shrink-0 w-14 h-14 rounded-2xl bg-accent/15 text-accent-ink inline-flex items-center justify-center" aria-hidden="true">
+                            <!-- Lucide map-pin -->
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                                <path d="M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                            </svg>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-base font-semibold text-fg">Location</p>
+                            <p class="mt-0.5 text-[15px] text-fg-2">{{ personalInfo.location }}</p>
+                        </div>
+                    </li>
+                </ul>
+                <!-- Announces "copied" to screen readers -->
+                <p class="sr-only" role="status" aria-live="polite">{{ copiedStr ? (copiedStr === 'email' ? 'Email' : 'Phone number') + ' copied to clipboard' : '' }}</p>
+
+                <!-- Profiles that actually exist; the block is left out when there are none -->
+                <div *ngIf="profiles.length" class="px-1">
+                    <h3 class="text-xl font-semibold tracking-[-0.01em] text-fg">Connect with me</h3>
+                    <p class="mt-1 text-[15px] text-fg-2">Let’s connect on professional platforms.</p>
+                    <ul class="mt-5 flex flex-wrap gap-3">
+                        <li *ngFor="let profile of profiles">
+                            <a [href]="profile.url" target="_blank" rel="noopener noreferrer"
+                                [attr.aria-label]="profile.label + ' profile (opens in a new tab)'" [attr.title]="profile.label"
+                                class="w-14 h-14 rounded-2xl border border-line bg-card text-fg shadow-soft inline-flex items-center justify-center hover:-translate-y-0.5 hover:border-accent hover:text-accent-ink transition-[transform,border-color,color] duration-150 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" aria-hidden="true"
+                                    [attr.fill]="profile.filled ? 'currentColor' : 'none'" [attr.stroke]="profile.filled ? null : 'currentColor'"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path *ngFor="let d of profile.paths" [attr.d]="d" />
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
-                <button (click)="copyToClipboard(personalInfo.email, 'email')" class="btn-small shrink-0 w-20">
-                    {{ copiedStr === 'email' ? 'Copied' : 'Copy' }}
-                </button>
             </div>
 
-            <div class="px-6 py-5 flex items-center justify-between gap-4 border-t border-line">
-                <div class="min-w-0">
-                    <p class="text-xs text-fg-3">Phone</p>
-                    <a [href]="'tel:' + personalInfo.phone.replace(' ', '')" class="mt-1 block text-[15px] text-fg tabular-nums hover:text-accent-ink transition-colors duration-150">{{ personalInfo.phone }}</a>
-                </div>
-                <button (click)="copyToClipboard(personalInfo.phone, 'phone')" class="btn-small shrink-0 w-20">
-                    {{ copiedStr === 'phone' ? 'Copied' : 'Copy' }}
-                </button>
-            </div>
-
-            <div class="px-6 py-5 border-t border-line">
-                <a [href]="personalInfo.linkedin" target="_blank" rel="noopener noreferrer" class="btn-primary w-full">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            <!-- Right: the message form -->
+            <div class="min-w-0 rounded-[18px] border border-line bg-card p-5 md:p-7 shadow-soft">
+                <h3 class="flex items-center gap-3 text-2xl font-semibold tracking-[-0.01em] text-fg">
+                    <!-- Lucide message-square-more -->
+                    <svg class="w-7 h-7 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 10h.01M12 10h.01M16 10h.01" />
                     </svg>
-                    Connect on LinkedIn
-                </a>
+                    Send a Message
+                </h3>
+                <p class="mt-1.5 text-[15px] text-fg-2">I’ll get back to you as soon as possible.</p>
+
+                <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-5" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+                    <div class="min-w-0">
+                        <label for="contact-name" class="block text-sm font-medium text-fg">Your Name <span class="text-danger" aria-hidden="true">*</span></label>
+                        <div class="relative mt-2 flex items-center">
+                            <!-- Lucide user -->
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" />
+                            </svg>
+                            <input id="contact-name" type="text" formControlName="name" autocomplete="name" placeholder="Enter your name" required
+                                class="field h-12" [attr.aria-invalid]="!!error('name')" [attr.aria-describedby]="error('name') ? 'contact-name-error' : null" />
+                        </div>
+                        <p *ngIf="error('name')" id="contact-name-error" class="mt-1.5 text-sm text-danger">{{ error('name') }}</p>
+                    </div>
+
+                    <div class="min-w-0">
+                        <label for="contact-email" class="block text-sm font-medium text-fg">Your Email <span class="text-danger" aria-hidden="true">*</span></label>
+                        <div class="relative mt-2 flex items-center">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><path d="m22 7-10 5L2 7" />
+                            </svg>
+                            <input id="contact-email" type="email" formControlName="email" autocomplete="email" inputmode="email" placeholder="Enter your email" required
+                                class="field h-12" [attr.aria-invalid]="!!error('email')" [attr.aria-describedby]="error('email') ? 'contact-email-error' : null" />
+                        </div>
+                        <p *ngIf="error('email')" id="contact-email-error" class="mt-1.5 text-sm text-danger">{{ error('email') }}</p>
+                    </div>
+
+                    <div class="min-w-0 md:col-span-2">
+                        <label for="contact-subject" class="block text-sm font-medium text-fg">Subject <span class="text-danger" aria-hidden="true">*</span></label>
+                        <div class="relative mt-2 flex items-center">
+                            <!-- Lucide tag -->
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+                                <path d="M8 7.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" />
+                            </svg>
+                            <input id="contact-subject" type="text" formControlName="subject" placeholder="Enter subject" required
+                                class="field h-12" [attr.aria-invalid]="!!error('subject')" [attr.aria-describedby]="error('subject') ? 'contact-subject-error' : null" />
+                        </div>
+                        <p *ngIf="error('subject')" id="contact-subject-error" class="mt-1.5 text-sm text-danger">{{ error('subject') }}</p>
+                    </div>
+
+                    <div class="min-w-0 md:col-span-2">
+                        <label for="contact-message" class="block text-sm font-medium text-fg">Message <span class="text-danger" aria-hidden="true">*</span></label>
+                        <div class="relative mt-2">
+                            <!-- Lucide pencil -->
+                            <svg class="field-icon top-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" />
+                            </svg>
+                            <textarea id="contact-message" formControlName="message" rows="5" placeholder="Write your message here…" required
+                                class="field py-3 min-h-[140px] resize-y" [attr.aria-invalid]="!!error('message')" [attr.aria-describedby]="error('message') ? 'contact-message-error' : null"></textarea>
+                        </div>
+                        <p *ngIf="error('message')" id="contact-message-error" class="mt-1.5 text-sm text-danger">{{ error('message') }}</p>
+                    </div>
+
+                    <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                        <button type="submit" class="btn-primary h-12 px-7 w-full sm:w-auto disabled:opacity-70 disabled:cursor-wait"
+                            [disabled]="state === 'sending'" [attr.aria-busy]="state === 'sending'">
+                            <svg *ngIf="state !== 'sending'" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" />
+                            </svg>
+                            <span *ngIf="state === 'sending'" class="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" aria-hidden="true"></span>
+                            {{ state === 'sending' ? 'Sending…' : 'Send Message' }}
+                        </button>
+
+                        <!-- What actually happened, never more than that -->
+                        <p class="text-sm" role="status" aria-live="polite"
+                            [ngClass]="state === 'failed' ? 'text-danger' : (state === 'sent' ? 'text-ok' : 'text-fg-2')">
+                            <ng-container [ngSwitch]="state">
+                                <ng-container *ngSwitchCase="'sent'">Thanks, your message has been sent. I’ll reply soon.</ng-container>
+                                <ng-container *ngSwitchCase="'failed'">Your message couldn’t be sent. Please try again, or email me at {{ personalInfo.email }}.</ng-container>
+                                <ng-container *ngSwitchCase="'mail-app'">Your email app should now be open with the message ready to send. If it isn’t, email me at {{ personalInfo.email }}.</ng-container>
+                            </ng-container>
+                        </p>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 </section>
+
+<!-- Copy icon, turning into a check for two seconds after copying -->
+<ng-template #copyIcon let-done="done">
+    <svg *ngIf="!done" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    </svg>
+    <svg *ngIf="done" class="w-5 h-5 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" />
+    </svg>
+</ng-template>
