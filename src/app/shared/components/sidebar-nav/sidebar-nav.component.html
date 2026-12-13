@@ -1,0 +1,63 @@
+<aside class="hidden lg:flex fixed top-4 bottom-4 left-4 z-50 flex-col overflow-hidden rounded-[40px] border border-line bg-deep shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-[width] duration-300 ease-out motion-reduce:transition-none"
+    [ngClass]="expanded ? 'w-[296px]' : 'w-20'"
+    (pointerenter)="onPointerEnter($event)" (pointerleave)="onPointerLeave()"
+    (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
+
+    <!-- Monogram, then the name and role revealed beside it -->
+    <div class="px-4 pt-8 pb-8">
+        <div class="flex items-center gap-4 h-12">
+            <button type="button" (click)="toggle()" [attr.aria-expanded]="expanded"
+                [attr.aria-label]="expanded ? 'Collapse navigation' : 'Expand navigation'"
+                class="shrink-0 w-12 h-12 rounded-full border-2 border-accent text-accent text-base font-semibold inline-flex items-center justify-center hover:bg-accent/10 transition-colors duration-150">
+                {{ initials }}
+            </button>
+            <div class="min-w-0 transition-opacity duration-200 motion-reduce:transition-none"
+                [ngClass]="expanded ? 'opacity-100 delay-100' : 'opacity-0 pointer-events-none'" [attr.aria-hidden]="!expanded">
+                <p class="text-[17px] font-semibold text-fg whitespace-nowrap">{{ name }}</p>
+                <p *ngIf="role" class="mt-0.5 text-[13px] text-fg-3 whitespace-nowrap">{{ role }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="mx-4 h-px bg-line" aria-hidden="true"></div>
+
+    <!-- Sections -->
+    <nav class="flex-1 overflow-y-auto overflow-x-hidden px-4 py-8" aria-label="Page sections">
+        <ul class="flex flex-col gap-2">
+            <li *ngFor="let link of links">
+                <a [href]="link.href" (click)="scrollTo(link.href, $event)"
+                    [attr.aria-current]="activeHref === link.href ? 'location' : null"
+                    [attr.aria-label]="link.name"
+                    class="group flex items-center h-12 rounded-full transition-colors duration-200 motion-reduce:transition-none"
+                    [ngClass]="expanded && activeHref === link.href ? 'bg-accent/15' : (expanded ? 'hover:bg-raised/60' : '')">
+                    <!-- Icon well: a perfect 48px gold circle for the active section while collapsed -->
+                    <span class="shrink-0 w-12 h-12 rounded-full inline-flex items-center justify-center transition-colors duration-200 motion-reduce:transition-none"
+                        [ngClass]="activeHref === link.href
+                            ? (expanded ? 'text-accent' : 'bg-accent text-canvas')
+                            : ('text-fg-2 group-hover:text-fg' + (expanded ? '' : ' group-hover:bg-raised'))">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path *ngFor="let d of icon(link.href)" [attr.d]="d" />
+                        </svg>
+                    </span>
+                    <span class="ml-2 text-[15px] whitespace-nowrap transition-opacity duration-200 motion-reduce:transition-none"
+                        [ngClass]="[expanded ? 'opacity-100 delay-100' : 'opacity-0', activeHref === link.href ? 'text-fg font-medium' : 'text-fg-2 group-hover:text-fg']"
+                        aria-hidden="true">{{ link.name }}</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- The one action: a gold circle collapsed, a full-width pill expanded -->
+    <div class="mx-4 h-px bg-line" aria-hidden="true"></div>
+    <div class="px-4 py-8">
+        <a href="#contact" (click)="scrollTo('#contact', $event)" aria-label="Get in touch"
+            class="h-12 rounded-full bg-accent text-canvas inline-flex items-center justify-center gap-2 overflow-hidden hover:bg-[#ebb86f] transition-[width,background-color] duration-300 ease-out motion-reduce:transition-none"
+            [ngClass]="expanded ? 'w-full' : 'w-12'">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path *ngFor="let d of sendIcon" [attr.d]="d" />
+            </svg>
+            <span *ngIf="expanded" class="text-[15px] font-medium whitespace-nowrap" aria-hidden="true">Get in touch</span>
+        </a>
+    </div>
+</aside>

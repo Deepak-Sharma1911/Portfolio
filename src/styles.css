@@ -25,6 +25,11 @@ section[id] {
   scroll-margin-top: 88px;
 }
 
+@media (min-width: 1024px) {
+  /* No top bar beside the sidebar, so sections only need a little air */
+  section[id] { scroll-margin-top: 24px; }
+}
+
 @layer components {
   .page-container {
     @apply max-w-6xl mx-auto px-6 md:px-8;

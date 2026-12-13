@@ -14,10 +14,14 @@ export class NavbarComponent {
   @Input() name = '';
   isScrolled = false;
   isMobileMenuOpen = false;
+  /** How far down the page the visitor has scrolled, 0 to 1 */
+  progress = 0;
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
     this.isScrolled = window.scrollY > 16;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
   }
 
   toggleMobileMenu() {
