@@ -79,6 +79,54 @@ export interface Project {
     areas?: string[];
     /** Public repository; the Source code button shows only when this is set */
     repo?: string;
+
+    // Case study page (/project/:id). Overview, Responsibilities, Key Contributions
+    // and the Business Impact summary come from `content`; every field below is
+    // optional and its section is hidden when left out.
+
+    /** Part of the title shown in gold, e.g. "Query Engine"; also the breadcrumb label */
+    titleAccent?: string;
+    /** Badges under the hero description, e.g. ["Enterprise", "Backend"] */
+    labels?: string[];
+    /** The business or technical challenge, one short paragraph */
+    problem?: string;
+    /** How the system addresses it, one short paragraph */
+    solution?: string;
+    architecture?: ProjectArchitecture;
+    /** Technologies used, shown as tiles; falls back to `tags` */
+    stack?: string[];
+    /** Outcome cards; only documented outcomes, no invented figures */
+    impact?: ImpactItem[];
+}
+
+/** Icon names understood by the case study page */
+export type CaseIcon =
+    | 'laptop' | 'monitor' | 'globe' | 'camera' | 'engine' | 'server' | 'database' | 'storage'
+    | 'queue' | 'cloud' | 'zap' | 'pipeline' | 'shield' | 'upload' | 'filter' | 'layers'
+    | 'chart' | 'trending' | 'search' | 'users' | 'link' | 'check' | 'refresh' | 'clock';
+
+/** One box in an architecture diagram */
+export interface ArchNode {
+    title: string;
+    /** Second line, e.g. ".NET 7 · OData" */
+    detail?: string;
+    icon?: CaseIcon;
+    /** The system this project is; drawn with a gold border, and integrations hang off it */
+    primary?: boolean;
+}
+
+/** Request flow left to right, plus services the primary node talks to */
+export interface ProjectArchitecture {
+    flow: ArchNode[];
+    /** Heading over the integrations group, e.g. "AWS Services" */
+    integrationsLabel?: string;
+    integrations?: ArchNode[];
+}
+
+export interface ImpactItem {
+    title: string;
+    text: string;
+    icon?: CaseIcon;
 }
 
 export interface Education {

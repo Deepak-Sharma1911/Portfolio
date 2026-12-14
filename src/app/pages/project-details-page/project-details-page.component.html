@@ -1,44 +1,252 @@
-<div class="pt-16 min-h-screen">
-  <article class="page-container max-w-3xl py-16 md:py-24 animate-rise" *ngIf="project">
-    <a routerLink="/" class="group inline-flex items-center gap-2 text-sm text-fg-2 hover:text-fg transition-colors duration-150">
-      <svg class="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24"
-        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 12H5M11 18l-6-6 6-6" />
-      </svg>
-      Back to portfolio
-    </a>
+<!-- Card heading: a gold icon and the section name -->
+<ng-template #heading let-icon let-text="text" let-id="id">
+  <h2 [id]="id" class="flex items-center gap-3 text-xl font-semibold tracking-[-0.01em] text-fg">
+    <svg class="w-[22px] h-[22px] shrink-0 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path *ngFor="let d of paths(icon)" [attr.d]="d" />
+    </svg>
+    {{ text }}
+  </h2>
+</ng-template>
 
-    <header class="mt-12">
-      <p class="font-mono text-xs text-fg-3"><span class="text-accent-ink">GET</span> /projects/{{ project.id }}</p>
-      <h1 class="mt-4 text-[32px] md:text-[44px] leading-[1.1] font-medium tracking-[-0.02em] text-fg">
-        {{ project.title }}
-      </h1>
-      <p class="mt-3 text-sm text-fg-3">{{ project.category }}</p>
-      <p class="mt-6 text-lg leading-8 text-fg-2">{{ project.description }}</p>
+<!-- A bullet list with gold check marks -->
+<ng-template #checklist let-items>
+  <ul class="mt-5 space-y-4">
+    <li *ngFor="let item of items" class="flex gap-3 text-[15px] leading-6 text-fg-2">
+      <svg class="mt-0.5 w-5 h-5 shrink-0 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path *ngFor="let d of paths('check')" [attr.d]="d" />
+      </svg>
+      <span [innerHTML]="item"></span>
+    </li>
+  </ul>
+</ng-template>
+
+<div class="pt-20 lg:pt-0 min-h-screen">
+  <article *ngIf="project && !isLoading" class="px-6 md:px-8 xl:px-12 pt-6 lg:pt-8 pb-20 max-w-[1600px] mx-auto animate-rise">
+
+    <!-- ============ Hero ============ -->
+    <header class="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-center">
+      <div class="min-w-0">
+        <a href="/#projects" (click)="backToProjects($event)"
+          class="group inline-flex items-center gap-2 h-9 -ml-1 px-1 text-[15px] text-fg-2 hover:text-fg transition-colors duration-150">
+          <svg class="w-4 h-4 transition-transform duration-150 group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path *ngFor="let d of paths('arrow-left')" [attr.d]="d" />
+          </svg>
+          Back to Projects
+        </a>
+
+        <nav aria-label="Breadcrumb" class="mt-5">
+          <ol class="flex flex-wrap items-center gap-2 text-[13px] font-medium uppercase tracking-[0.04em]">
+            <li><a href="/#projects" (click)="backToProjects($event)" class="text-accent-ink hover:text-accent-hover transition-colors duration-150">Projects</a></li>
+            <li class="text-fg-3" aria-hidden="true">/</li>
+            <li class="text-fg-2" aria-current="page">{{ crumb }}</li>
+          </ol>
+        </nav>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
+          <span class="shrink-0 w-[72px] h-[72px] md:w-20 md:h-20 rounded-2xl bg-plate border border-line shadow-soft inline-flex items-center justify-center p-3">
+            <img [src]="project.image" [alt]="project.title + ' logo'" class="max-w-full max-h-full object-contain" />
+          </span>
+          <div class="min-w-0">
+            <h1 class="text-[30px] sm:text-[36px] xl:text-[44px] leading-[1.1] font-semibold tracking-[-0.02em] text-fg text-balance">
+              {{ titleParts[0] }}<span *ngIf="titleParts[1]" class="text-name">{{ titleParts[1] }}</span>{{ titleParts[2] }}
+            </h1>
+            <p class="mt-3 text-lg font-medium text-fg">{{ project.category }}</p>
+            <p class="mt-3 max-w-2xl text-base md:text-[17px] leading-7 text-fg-2">{{ project.description }}</p>
+
+            <ul *ngIf="labels.length" class="mt-6 flex flex-wrap gap-3" aria-label="Project type">
+              <li *ngFor="let label of labels"
+                class="h-9 px-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 text-sm font-medium text-accent-ink">
+                <svg *ngIf="labelPaths(label).length" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path *ngFor="let d of labelPaths(label)" [attr.d]="d" />
+                </svg>
+                {{ label }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Illustration: the project's scene on a laptop screen -->
+      <div class="hidden md:block relative" aria-hidden="true">
+        <div class="absolute inset-x-0 -inset-y-4 rounded-[48%] bg-accent/10"></div>
+        <div class="relative mx-auto w-[86%] max-w-[520px] pt-4">
+          <div class="rounded-t-[18px] border-[7px] border-b-[9px] border-fg/85 bg-card overflow-hidden shadow-float">
+            <div class="flex aspect-[16/10]">
+              <!-- A sidebar of menu lines, like a dashboard -->
+              <div class="w-[22%] shrink-0 bg-accent/20 border-r border-line flex flex-col gap-3 p-[6%]">
+                <span class="h-2 w-3/4 rounded-full bg-accent/70"></span>
+                <span *ngFor="let w of ['w-full', 'w-2/3', 'w-5/6', 'w-1/2', 'w-3/4']" class="h-1.5 rounded-full bg-fg-3/30" [ngClass]="w"></span>
+              </div>
+              <div class="relative flex-1 bg-accent/10">
+                <app-project-scene class="absolute inset-0 block" [visual]="project.visual"></app-project-scene>
+              </div>
+            </div>
+          </div>
+          <div class="relative -mx-[7%] h-4 rounded-b-[14px] bg-line-strong">
+            <span class="absolute left-1/2 top-0 -translate-x-1/2 w-24 h-1.5 rounded-b-md bg-fg-3/40"></span>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <div class="mt-12 h-56 md:h-72 rounded-2xl border border-line bg-deep flex items-center justify-center">
-      <span class="h-24 md:h-28 px-6 inline-flex items-center rounded-xl bg-plate">
-        <img [src]="project.image" alt="{{ project.title }} logo" class="h-14 md:h-16 w-auto max-w-[280px] object-contain" />
-      </span>
-    </div>
+    <ng-container *ngIf="hasBody">
 
-    <div class="mt-4">
-      <ng-container *ngFor="let block of blocks">
-        <h2 *ngIf="block.kind === 'heading'" class="mt-12 mb-4 text-xl font-medium text-fg">{{ block.text }}</h2>
-        <p *ngIf="block.kind === 'paragraph'" class="mt-4 text-base leading-7 text-fg-2" [innerHTML]="block.html"></p>
-        <ul *ngIf="block.kind === 'list'" class="mt-4 space-y-3 text-base leading-7 text-fg-2">
-          <li *ngFor="let item of block.items" class="flex gap-3">
-            <span class="mt-3 w-1 h-1 rounded-full bg-fg-3 shrink-0" aria-hidden="true"></span>
-            <span [innerHTML]="item"></span>
-          </li>
-        </ul>
-      </ng-container>
+      <!-- ============ Overview, problem, architecture and work ============ -->
+      <div *ngIf="hasLeft || hasRight" class="mt-12 grid gap-6 xl:grid-cols-12 items-start">
 
-      <p *ngIf="blocks.length === 0" class="mt-12 py-16 text-center text-sm text-fg-3 border-t border-line">
-        Detailed case study coming soon
-      </p>
-    </div>
+        <div *ngIf="hasLeft" class="grid gap-6 md:grid-cols-2 xl:grid-cols-1" [ngClass]="hasRight ? 'xl:col-span-4' : 'xl:col-span-12 xl:grid-cols-2'">
+          <section *ngIf="content.overview.length" class="case-card" aria-labelledby="cs-overview">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'file', text: 'Overview', id: 'cs-overview' }"></ng-container>
+            <p *ngFor="let p of content.overview" class="mt-4 text-[15px] leading-7 text-fg-2" [innerHTML]="p"></p>
+          </section>
+
+          <section *ngIf="hasProblem" class="case-card" aria-labelledby="cs-problem">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'target', text: 'Business Problem & Solution', id: 'cs-problem' }"></ng-container>
+            <dl class="mt-5 divide-y divide-line">
+              <div *ngIf="project.problem" class="pb-5 grid gap-3 sm:grid-cols-[112px_minmax(0,1fr)] items-start">
+                <dt class="h-9 px-3 inline-flex items-center gap-2 self-start w-fit rounded-[10px] bg-accent/10 text-sm font-semibold text-accent-ink">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path *ngFor="let d of paths('alert')" [attr.d]="d" />
+                  </svg>
+                  Problem
+                </dt>
+                <dd class="text-[15px] leading-6 text-fg-2">{{ project.problem }}</dd>
+              </div>
+              <div *ngIf="project.solution" class="pt-5 grid gap-3 sm:grid-cols-[112px_minmax(0,1fr)] items-start" [class.pt-0]="!project.problem">
+                <dt class="h-9 px-3 inline-flex items-center gap-2 self-start w-fit rounded-[10px] bg-accent/10 text-sm font-semibold text-accent-ink">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path *ngFor="let d of paths('bulb')" [attr.d]="d" />
+                  </svg>
+                  Solution
+                </dt>
+                <dd class="text-[15px] leading-6 text-fg-2">{{ project.solution }}</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <div *ngIf="hasRight" class="grid gap-6 min-w-0" [ngClass]="hasLeft ? 'xl:col-span-8' : 'xl:col-span-12'">
+
+          <!-- Architecture: request flow, then the services the primary box uses -->
+          <section *ngIf="flow.length" class="case-card" aria-labelledby="cs-arch">
+            <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'layers', text: 'Technical Architecture', id: 'cs-arch' }"></ng-container>
+
+            <div class="mt-6">
+              <ol class="flex flex-col md:grid items-stretch" [style.grid-template-columns]="flowColumns"
+                [attr.aria-label]="flowLabel">
+                <ng-container *ngFor="let node of flow; let i = index; let last = last">
+                  <li class="flex flex-col items-center justify-center text-center rounded-[14px] px-4 py-5 min-h-[128px]"
+                    [ngClass]="node.primary ? 'border-2 border-accent bg-accent/10 shadow-soft' : 'border border-line bg-raised/50'">
+                    <svg class="w-7 h-7 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path *ngFor="let d of paths(node.icon)" [attr.d]="d" />
+                    </svg>
+                    <span class="mt-2 text-[15px] font-semibold leading-5 text-fg">{{ node.title }}</span>
+                    <span *ngIf="node.detail" class="mt-1 text-[13px] leading-5 text-fg-2">{{ node.detail }}</span>
+                  </li>
+                  <!-- Two-way connector: sideways on tablets and up, downwards on phones -->
+                  <li *ngIf="!last" class="flex items-center justify-center h-10 md:h-auto" aria-hidden="true">
+                    <svg class="hidden md:block w-full h-3 text-accent" viewBox="0 0 56 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 6h44M10 2 6 6l4 4M46 2l4 4-4 4" />
+                    </svg>
+                    <svg class="md:hidden w-3 h-8 text-accent" viewBox="0 0 12 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 4v24M2 8l4-4 4 4M2 24l4 4 4-4" />
+                    </svg>
+                  </li>
+                </ng-container>
+              </ol>
+
+              <ng-container *ngIf="integrations.length">
+                <!-- Branch from the primary box down to its integrations (tablets and up) -->
+                <div class="hidden md:grid" [style.grid-template-columns]="flowColumns" aria-hidden="true">
+                  <span class="mx-auto h-7 border-l-[1.5px] border-dashed border-accent" [style.grid-column]="primaryColumn"></span>
+                </div>
+                <div class="mt-5 md:mt-0 relative rounded-[14px] border-[1.5px] border-dashed border-accent/60 px-4 pt-6 pb-4">
+                  <p class="absolute -top-3 left-4 h-6 px-3 inline-flex items-center rounded-full bg-accent/15 border border-accent/40 text-[13px] font-semibold text-accent-ink">
+                    {{ project.architecture?.integrationsLabel || 'Integrations' }}
+                  </p>
+                  <p *ngIf="primaryNode" class="text-[13px] text-fg-3">Used by {{ primaryNode.title }}</p>
+                  <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <li *ngFor="let node of integrations" class="flex items-start gap-3 rounded-[12px] bg-raised/60 px-3 py-3">
+                      <svg class="w-6 h-6 shrink-0 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path *ngFor="let d of paths(node.icon)" [attr.d]="d" />
+                      </svg>
+                      <span class="min-w-0">
+                        <span class="block text-[14px] font-semibold leading-5 text-fg">{{ node.title }}</span>
+                        <span *ngIf="node.detail" class="block text-[13px] leading-5 text-fg-2">{{ node.detail }}</span>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </ng-container>
+            </div>
+          </section>
+
+          <div *ngIf="content.responsibilities.length || content.contributions.length"
+            class="grid gap-6 md:grid-cols-2">
+            <section *ngIf="content.responsibilities.length" class="case-card" aria-labelledby="cs-resp"
+              [ngClass]="{ 'md:col-span-2': !content.contributions.length }">
+              <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'clipboard', text: 'Responsibilities', id: 'cs-resp' }"></ng-container>
+              <ng-container *ngTemplateOutlet="checklist; context: { $implicit: content.responsibilities }"></ng-container>
+            </section>
+            <section *ngIf="content.contributions.length" class="case-card" aria-labelledby="cs-contrib"
+              [ngClass]="{ 'md:col-span-2': !content.responsibilities.length }">
+              <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'star', text: 'Key Contributions', id: 'cs-contrib' }"></ng-container>
+              <ng-container *ngTemplateOutlet="checklist; context: { $implicit: content.contributions }"></ng-container>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Stack and impact ============ -->
+      <div *ngIf="stack.length || hasImpact" class="mt-6 grid gap-6 xl:grid-cols-12 items-stretch">
+        <section *ngIf="stack.length" class="case-card" aria-labelledby="cs-stack" [ngClass]="hasImpact ? 'xl:col-span-8' : 'xl:col-span-12'">
+          <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'layers', text: 'Technology Stack', id: 'cs-stack' }"></ng-container>
+          <ul class="mt-6 grid gap-3 grid-cols-[repeat(auto-fill,minmax(88px,1fr))]">
+            <li *ngFor="let tech of stack"
+              class="flex flex-col items-center rounded-[14px] border border-line bg-canvas px-2 pt-4 pb-3 transition-[border-color,transform,box-shadow] duration-150 hover:border-accent/60 hover:-translate-y-0.5 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+              <span class="w-11 h-11 rounded-[12px] bg-accent/10 inline-flex items-center justify-center text-accent-ink" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path *ngFor="let d of techPaths(tech)" [attr.d]="d" />
+                </svg>
+              </span>
+              <span class="mt-2.5 text-[13px] font-medium leading-4 text-fg text-center">{{ tech }}</span>
+            </li>
+          </ul>
+        </section>
+
+        <section *ngIf="hasImpact" class="case-card" aria-labelledby="cs-impact" [ngClass]="stack.length ? 'xl:col-span-4' : 'xl:col-span-12'">
+          <ng-container *ngTemplateOutlet="heading; context: { $implicit: 'trending', text: 'Business Impact', id: 'cs-impact' }"></ng-container>
+          <p *ngFor="let p of content.impactSummary" class="mt-4 text-[15px] leading-7 text-fg-2" [innerHTML]="p"></p>
+          <ul *ngIf="project.impact?.length" class="mt-5 grid sm:grid-cols-2 rounded-[16px] border border-accent/25 overflow-hidden impact-grid">
+            <li *ngFor="let item of project.impact" class="px-5 py-5 text-center">
+              <svg class="mx-auto w-7 h-7 text-accent-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path *ngFor="let d of paths(item.icon || 'trending')" [attr.d]="d" />
+              </svg>
+              <p class="mt-2.5 text-[15px] font-semibold text-fg">{{ item.title }}</p>
+              <p class="mt-1 text-[13px] leading-5 text-fg-2">{{ item.text }}</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Any other headings in content -->
+      <div *ngIf="content.extras.length" class="mt-6 grid gap-6 md:grid-cols-2">
+        <section *ngFor="let extra of content.extras" class="case-card">
+          <h2 class="text-xl font-semibold tracking-[-0.01em] text-fg">{{ extra.heading }}</h2>
+          <p *ngFor="let p of extra.paragraphs" class="mt-4 text-[15px] leading-7 text-fg-2" [innerHTML]="p"></p>
+          <ng-container *ngIf="extra.items.length">
+            <ng-container *ngTemplateOutlet="checklist; context: { $implicit: extra.items }"></ng-container>
+          </ng-container>
+        </section>
+      </div>
+    </ng-container>
   </article>
 
   <div *ngIf="isLoading" class="flex justify-center items-center h-64" role="status" aria-label="Loading">

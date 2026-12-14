@@ -1,0 +1,19 @@
+/* Every section card: warm surface, subtle border, restrained shadow */
+.case-card {
+  @apply rounded-[18px] border border-line bg-card p-6 md:p-7 shadow-soft min-w-0;
+}
+
+/* Impact cards share one tinted panel; the 1px gaps show through as hairlines */
+.impact-grid {
+  gap: 1px;
+  background: rgb(var(--c-accent) / 0.25);
+}
+
+.impact-grid > li {
+  background: linear-gradient(rgb(var(--c-accent) / 0.1), rgb(var(--c-accent) / 0.1)), rgb(var(--c-card));
+}
+
+/* An odd last card spans the row instead of leaving a hole */
+@media (min-width: 640px) {
+  .impact-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

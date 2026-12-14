@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Project } from '../../core/models/portfolio.models';
+import { ProjectSceneComponent } from '../../shared/components/project-scene/project-scene.component';
 
 /** Filter groups, in display order. Only groups some project belongs to get a button. */
 const AREAS: { name: string; icon: string[] }[] = [
@@ -33,7 +34,7 @@ const PROJECT_ICONS: Record<string, string[]> = {
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, ProjectSceneComponent],
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.css']
 })
@@ -42,14 +43,6 @@ export class ProjectsComponent {
 
   /** The selected filter; '' shows every project */
   active = '';
-
-  /** A wave of points for the data-platform scene, nearer rows larger and stronger */
-  readonly dataPoints = Array.from({ length: 12 * 40 }, (_, i) => {
-    const row = Math.floor(i / 40), col = i % 40;
-    const x = 6 + col * 10 + row * 2;
-    const y = 52 + row * 9 - 26 * Math.sin(col / 5 + row / 3) * Math.cos(col / 13);
-    return { x, y: Math.round(y * 10) / 10, r: 0.8 + row * 0.12, o: 0.25 + row * 0.06 };
-  });
 
   get filters() {
     return AREAS.filter(a => this.projects.some(p => p.areas?.includes(a.name)));

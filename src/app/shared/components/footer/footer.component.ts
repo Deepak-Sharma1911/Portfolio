@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavLink } from '../../../core/models/portfolio.models';
+import { scrollToSection } from '../../../core/utils/scroll-to-section';
 
 /**
  * Site footer: a card with the name and tagline, the page's sections, the
@@ -39,22 +40,11 @@ export class FooterComponent {
   /** Scrolls to a section on the home page, or goes there first from a project page */
   scrollTo(href: string, event: Event) {
     event.preventDefault();
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (document.querySelector(href)) {
+      scrollToSection(href);
     } else {
       // On a project page: go home, then scroll once the lazy-loaded section exists
-      this.router.navigateByUrl('/' + href).then(() => this.scrollWhenReady(href));
-    }
-  }
-
-  /** Waits up to about 3 seconds for a section to render, then scrolls to it */
-  private scrollWhenReady(href: string, tries = 30) {
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else if (tries > 0) {
-      setTimeout(() => this.scrollWhenReady(href, tries - 1), 100);
+      this.router.navigateByUrl('/' + href).then(() => scrollToSection(href));
     }
   }
 
