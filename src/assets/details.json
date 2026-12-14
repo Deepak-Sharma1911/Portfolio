@@ -238,6 +238,81 @@
         "Azure",
         "Backend",
         "Integration"
+      ],
+      "titleAccent": "PowerRT | PowerIQ",
+      "labels": [
+        "Enterprise",
+        "Backend",
+        "Market Analytics"
+      ],
+      "problem": "Energy traders, utilities and analysts need real-time and predictive insight into electricity prices, demand and grid congestion across major US wholesale power markets.",
+      "solution": ".NET services and REST and OData endpoints deliver market intelligence to an Angular frontend, with Auth0 single sign-on securing access for enterprise users.",
+      "architecture": {
+        "flow": [
+          {
+            "title": "Angular Frontend",
+            "detail": "Market intelligence UI",
+            "icon": "monitor"
+          },
+          {
+            "title": "Backend Services",
+            "detail": ".NET · REST & OData",
+            "icon": "engine",
+            "primary": true
+          },
+          {
+            "title": "SQL Server",
+            "detail": "Market data",
+            "icon": "database"
+          }
+        ],
+        "integrationsLabel": "Integrations",
+        "integrations": [
+          {
+            "title": "Auth0",
+            "detail": "Enterprise SSO",
+            "icon": "shield"
+          },
+          {
+            "title": "Azure",
+            "detail": "Cloud infrastructure",
+            "icon": "cloud"
+          }
+        ]
+      },
+      "stack": [
+        ".NET Framework",
+        ".NET Core",
+        "C#",
+        "OData",
+        "Angular",
+        "Auth0",
+        "SQL Server",
+        "Azure",
+        "TeamCity",
+        "Octopus Deploy"
+      ],
+      "impact": [
+        {
+          "title": "Real-time Prices",
+          "text": "Live electricity price monitoring for traders and utilities",
+          "icon": "clock"
+        },
+        {
+          "title": "Demand Forecasting",
+          "text": "Predictive analytics for market demand",
+          "icon": "chart"
+        },
+        {
+          "title": "Congestion Analysis",
+          "text": "Grid congestion across PJM, ERCOT, CAISO, MISO and NYISO",
+          "icon": "trending"
+        },
+        {
+          "title": "Secure Access",
+          "text": "Auth0 single sign-on for enterprise users",
+          "icon": "shield"
+        }
       ]
     },
     {
@@ -263,6 +338,16 @@
         "### Responsibilities",
         "- Developed and maintained backend APIs using .NET.",
         "- Improved application reliability, maintainability and performance."
+      ],
+      "titleAccent": "CTA Power Transmission Applications",
+      "labels": [
+        "Enterprise",
+        "Backend"
+      ],
+      "stack": [
+        ".NET",
+        "C#",
+        "Azure"
       ]
     },
     {
@@ -299,6 +384,78 @@
         "Backend",
         "Data",
         "Integration"
+      ],
+      "titleAccent": "Query Engine",
+      "labels": [
+        "Enterprise",
+        "Backend",
+        "Data Platform"
+      ],
+      "problem": "Analysts and enterprise applications needed fast, flexible access to large energy market datasets for advanced queries and reporting.",
+      "solution": "A .NET 7 query service exposes the data through OData APIs with dynamic querying, filtering and pagination, backed by PostgreSQL and AWS S3 and SQS for asynchronous processing.",
+      "architecture": {
+        "flow": [
+          {
+            "title": "Client Applications",
+            "detail": "Analysts & reporting systems",
+            "icon": "laptop"
+          },
+          {
+            "title": "Query Engine API",
+            "detail": ".NET 7 · OData",
+            "icon": "engine",
+            "primary": true
+          },
+          {
+            "title": "Data Layer",
+            "detail": "PostgreSQL",
+            "icon": "database"
+          }
+        ],
+        "integrationsLabel": "AWS Services",
+        "integrations": [
+          {
+            "title": "AWS S3",
+            "detail": "Data handling",
+            "icon": "storage"
+          },
+          {
+            "title": "AWS SQS",
+            "detail": "Asynchronous processing",
+            "icon": "queue"
+          }
+        ]
+      },
+      "stack": [
+        ".NET 7",
+        "C#",
+        "OData",
+        "PostgreSQL",
+        "AWS S3",
+        "AWS SQS",
+        "Git"
+      ],
+      "impact": [
+        {
+          "title": "Faster Data Access",
+          "text": "Quicker access to large energy market datasets",
+          "icon": "zap"
+        },
+        {
+          "title": "Query Efficiency",
+          "text": "Optimized pipelines for large analytical queries",
+          "icon": "chart"
+        },
+        {
+          "title": "Flexible Reporting",
+          "text": "Filtered, paged data for reporting systems",
+          "icon": "filter"
+        },
+        {
+          "title": "Scalable Workloads",
+          "text": "Built for growing analytical demand",
+          "icon": "layers"
+        }
       ]
     },
     {
@@ -327,6 +484,49 @@
         "### Responsibilities",
         "- Implemented background processing and integrations.",
         "- Worked with Azure Blob Storage and Azure Service Bus."
+      ],
+      "titleAccent": "GenIR Image Service",
+      "labels": [
+        "Integration",
+        "Backend",
+        "Cloud"
+      ],
+      "problem": "Infrared camera images arrive over SFTP and need to be processed and stored reliably.",
+      "solution": "A .NET background service ingests the images, processes them and stores them in Azure Blob Storage, integrating with Azure Service Bus.",
+      "architecture": {
+        "flow": [
+          {
+            "title": "Infrared Cameras",
+            "detail": "Images over SFTP",
+            "icon": "camera"
+          },
+          {
+            "title": "Image Service",
+            "detail": ".NET background processing",
+            "icon": "engine",
+            "primary": true
+          },
+          {
+            "title": "Azure Blob Storage",
+            "detail": "Processed images",
+            "icon": "storage"
+          }
+        ],
+        "integrationsLabel": "Messaging",
+        "integrations": [
+          {
+            "title": "Azure Service Bus",
+            "detail": "Service integration",
+            "icon": "queue"
+          }
+        ]
+      },
+      "stack": [
+        ".NET",
+        "C#",
+        "SFTP",
+        "Azure Blob Storage",
+        "Azure Service Bus"
       ]
     },
     {
@@ -364,6 +564,80 @@
         "Backend",
         "Data",
         "Integration"
+      ],
+      "titleAccent": "Digital Passport System",
+      "labels": [
+        "Manufacturing",
+        "Backend",
+        "Data Platform"
+      ],
+      "problem": "Manufacturers need to trace every product through its lifecycle: the components it consumes, the assembly steps it passes and the production stages it completes.",
+      "solution": ".NET Core REST APIs track lifecycle and workflow, using CQRS with Entity Framework for writes and Dapper for fast reads, Azure SQL for storage and Azure Functions for ingestion pipelines.",
+      "architecture": {
+        "flow": [
+          {
+            "title": "Lifecycle API",
+            "detail": ".NET Core · REST · CQRS",
+            "icon": "engine",
+            "primary": true
+          },
+          {
+            "title": "Azure SQL",
+            "detail": "EF writes · Dapper reads",
+            "icon": "database"
+          }
+        ],
+        "integrationsLabel": "Azure Services",
+        "integrations": [
+          {
+            "title": "Azure Functions",
+            "detail": "Background processing",
+            "icon": "zap"
+          },
+          {
+            "title": "Azure Data Factory",
+            "detail": "External data ingestion",
+            "icon": "pipeline"
+          },
+          {
+            "title": "Azure Blob Storage",
+            "detail": "Cloud storage",
+            "icon": "storage"
+          }
+        ]
+      },
+      "stack": [
+        ".NET Core",
+        "C#",
+        "Entity Framework",
+        "Dapper",
+        "Azure SQL",
+        "Azure Functions",
+        "Azure Blob Storage",
+        "Azure Data Factory",
+        "NUnit"
+      ],
+      "impact": [
+        {
+          "title": "Full Traceability",
+          "text": "Complete product lifecycle across manufacturing stages",
+          "icon": "search"
+        },
+        {
+          "title": "Product Genealogy",
+          "text": "Products linked to the components they consumed",
+          "icon": "link"
+        },
+        {
+          "title": "Quality & Compliance",
+          "text": "Support for compliance and quality assurance",
+          "icon": "shield"
+        },
+        {
+          "title": "50% Lower API Latency",
+          "text": "Through RESTful best practices",
+          "icon": "zap"
+        }
       ]
     },
     {
@@ -399,6 +673,70 @@
         ".NET",
         "Backend",
         "Data"
+      ],
+      "titleAccent": "Citizenship by Investment Unit",
+      "labels": [
+        "Government",
+        "Web Application"
+      ],
+      "problem": "The Citizenship by Investment Unit has to manage applicant information, process submissions and review applications securely.",
+      "solution": "An ASP.NET MVC application with Razor views and an Entity Framework and SQL Server data layer manages applicant data and supports internal review workflows.",
+      "architecture": {
+        "flow": [
+          {
+            "title": "Web Browser",
+            "detail": "Razor views · Bootstrap · jQuery",
+            "icon": "globe"
+          },
+          {
+            "title": "ASP.NET MVC App",
+            "detail": ".NET Framework",
+            "icon": "engine",
+            "primary": true
+          },
+          {
+            "title": "SQL Server",
+            "detail": "Entity Framework",
+            "icon": "database"
+          }
+        ],
+        "integrationsLabel": "Delivery",
+        "integrations": [
+          {
+            "title": "Jenkins",
+            "detail": "CI/CD pipelines",
+            "icon": "pipeline"
+          }
+        ]
+      },
+      "stack": [
+        "ASP.NET MVC",
+        ".NET Framework",
+        "C#",
+        "Razor",
+        "Entity Framework",
+        "SQL Server",
+        "Bootstrap",
+        "jQuery",
+        "JavaScript",
+        "Jenkins"
+      ],
+      "impact": [
+        {
+          "title": "Secure Records",
+          "text": "Applicant data managed securely",
+          "icon": "shield"
+        },
+        {
+          "title": "Streamlined Documents",
+          "text": "Smoother document processing workflows",
+          "icon": "refresh"
+        },
+        {
+          "title": "Efficient Reviews",
+          "text": "Better operational efficiency for review and approval",
+          "icon": "check"
+        }
       ]
     }
   ],

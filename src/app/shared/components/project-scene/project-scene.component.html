@@ -1,0 +1,67 @@
+<!-- A drawn scene of the project's world, keyed by Project.visual; every colour is a theme token -->
+<svg class="block w-full h-full" viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice" fill="none"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" [ngSwitch]="visual">
+
+  <!-- Electricity prices: a rising price line over a grid -->
+  <g *ngSwitchCase="'market'">
+    <path d="M0 35H400M0 70H400M0 105H400M0 140H400" class="stroke-fg-3/20" stroke-width="1" />
+    <path d="M0 132 40 118l40 10 40-30 40 8 40-28 40 14 40-34 40 12 40-30V175H0z" class="fill-accent/20" />
+    <path d="M0 132 40 118l40 10 40-30 40 8 40-28 40 14 40-34 40 12 40-30" class="stroke-accent-ink" stroke-width="3" />
+    <circle cx="240" cy="84" r="5" class="fill-accent stroke-card" stroke-width="2" />
+    <circle cx="320" cy="62" r="5" class="fill-accent stroke-card" stroke-width="2" />
+  </g>
+
+  <!-- Power transmission: pylons and lines across the hills -->
+  <g *ngSwitchCase="'power'">
+    <circle cx="96" cy="120" r="44" class="fill-accent/40" />
+    <path d="M0 150c60-26 120-30 200-20s140 0 200-22v67H0z" class="fill-fg-3/20" />
+    <g class="stroke-fg/70" stroke-width="2">
+      <path d="M282 175 296 58h8l14 117M268 70h64M274 94h52M286 150l28-38M314 150l-28-38M290 112l20-26M310 112l-20-26M296 58l4-20 4 20" />
+      <g transform="translate(118 52) scale(.62)"><path d="M282 175 296 58h8l14 117M268 70h64M274 94h52M286 150l28-38M314 150l-28-38M290 112l20-26M310 112l-20-26M296 58l4-20 4 20" /></g>
+      <g transform="translate(20 92) scale(.4)"><path d="M282 175 296 58h8l14 117M268 70h64M274 94h52M286 150l28-38M314 150l-28-38M290 112l20-26M310 112l-20-26M296 58l4-20 4 20" /></g>
+    </g>
+    <path d="M268 70c-30 14-62 14-86 0M332 70c30 16 50 18 68 14M182 70c-20 8-38 10-50 8M144 120c-20 6-40 6-60 0" class="stroke-fg-3/70" stroke-width="1.25" />
+  </g>
+
+  <!-- Data platform: a wave of measured points -->
+  <g *ngSwitchCase="'data'">
+    <circle *ngFor="let pt of dataPoints" [attr.cx]="pt.x" [attr.cy]="pt.y" [attr.r]="pt.r" [attr.opacity]="pt.o" class="fill-accent-ink" />
+  </g>
+
+  <!-- Infrared imaging: a heat signature in a camera frame -->
+  <g *ngSwitchCase="'thermal'">
+    <rect width="400" height="175" class="fill-accent/15" />
+    <ellipse cx="210" cy="104" rx="170" ry="60" class="fill-accent/25" />
+    <ellipse cx="210" cy="104" rx="110" ry="36" class="fill-accent/45" />
+    <ellipse cx="210" cy="104" rx="56" ry="18" class="fill-accent" />
+    <path d="M0 96h400M0 112h400" class="stroke-fg/40" stroke-width="2" />
+    <path d="M60 86v36M140 86v36M280 86v36M360 86v36" class="stroke-fg/40" stroke-width="2" />
+    <path d="M168 66h-14v14M252 66h14v14M168 142h-14v-14M252 142h14v-14" class="stroke-fg" stroke-width="2.5" />
+    <path d="M210 94v20M200 104h20" class="stroke-fg" stroke-width="2" />
+    <circle cx="210" cy="104" r="6" class="stroke-fg" stroke-width="2" />
+  </g>
+
+  <!-- Manufacturing: a plant with its line of parts -->
+  <g *ngSwitchCase="'factory'">
+    <path d="M0 150H400" class="stroke-fg-3/50" stroke-width="2" />
+    <path d="M70 150V86l50-30v30l50-30v30l50-30v94z" class="fill-fg-3/20 stroke-fg/60" stroke-width="2" />
+    <path d="M236 150V40h22v110M268 150V60h18v90" class="fill-accent/30 stroke-fg/60" stroke-width="2" />
+    <path d="M96 112h20v16H96zM142 112h20v16h-20zM188 112h20v16h-20z" class="fill-accent/60" />
+    <path d="M300 150h90" class="stroke-accent-ink" stroke-width="3" />
+    <rect x="308" y="128" width="18" height="18" rx="2" class="fill-accent stroke-accent-ink" stroke-width="1.5" />
+    <rect x="338" y="128" width="18" height="18" rx="2" class="fill-accent/60 stroke-accent-ink" stroke-width="1.5" />
+    <rect x="368" y="128" width="18" height="18" rx="2" class="fill-accent/30 stroke-accent-ink" stroke-width="1.5" />
+  </g>
+
+  <!-- Government processing: an application document and its approval stamp -->
+  <g *ngSwitchCase="'document'">
+    <path d="M40 150h130M52 150v-46M72 150v-46M92 150v-46M112 150v-46M132 150v-46M152 150v-46M44 104h122l-61-30z" class="stroke-fg-3/60" stroke-width="2" />
+    <rect x="190" y="28" width="130" height="128" rx="6" class="fill-card stroke-fg/60" stroke-width="2" />
+    <circle cx="218" cy="58" r="14" class="fill-accent/30 stroke-accent-ink" stroke-width="2" />
+    <path d="M242 52h60M242 64h44M206 90h98M206 104h98M206 118h70" class="stroke-fg-3/60" stroke-width="2.5" />
+    <g transform="rotate(-14 312 128)">
+      <circle cx="312" cy="128" r="28" class="fill-accent/20 stroke-accent-ink" stroke-width="2.5" stroke-dasharray="5 4" />
+      <path d="m300 128 8 8 16-16" class="stroke-accent-ink" stroke-width="3" />
+    </g>
+  </g>
+</svg>
